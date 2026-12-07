@@ -1,0 +1,403 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Campus | Classrooms</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="dashboard-body">
+
+    <div class="dashboard-layout">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+    <div class="sidebar-brand">
+        <h2>CollegeHub</h2>
+    </div>
+
+    <p class="nav-heading">MAIN MENU</p>
+
+    <nav class="sidebar-nav">
+
+        <a href="users.html" class="nav-link"
+   data-roles="super_admin,campus_admin">
+    ♙ User Management
+</a>
+
+        <a href="dashboard.html" class="nav-link"
+           data-roles="super_admin,campus_admin,hod,staff,student,security,maintenance,event_coordinator">
+            ▦ Dashboard
+        </a>
+
+        <a href="classrooms.html" class="nav-link active"
+           data-roles="super_admin,campus_admin,hod,staff,student">
+            ▣ Classrooms
+        </a>
+
+        <a href="latecomers.html" class="nav-link"
+           data-roles="super_admin,campus_admin,hod,staff">
+            ◷ Latecomers
+        </a>
+
+        <a href="gate_passes.html" class="nav-link"
+           data-roles="super_admin,campus_admin,hod,staff,student,security">
+            ↗ Gate Pass
+        </a>
+
+
+    <a href="events.html" class="nav-link"
+           data-roles="super_admin,campus_admin,hod,staff,student,event_coordinator">
+            ✦ College Events
+        </a>
+
+        <a href="hall_bookings.html" class="nav-link"
+           data-roles="super_admin,campus_admin,hod,staff,event_coordinator">
+            ▤ Hall Booking
+        </a>
+
+
+        <a href="complaints.html" class="nav-link"
+           data-roles="super_admin,campus_admin,hod,staff,student,maintenance">
+            ☏ Complaints
+        </a>
+
+        <a href="chatbot.html" class="nav-link"
+           data-roles="super_admin,campus_admin,hod,staff,student,security,maintenance,event_coordinator">
+            ✧ AI Assistant
+        </a>
+
+        <!-- <a href="notifications.html" class="nav-link"
+           data-roles="super_admin,campus_admin,hod,staff,student,security,maintenance,event_coordinator">
+            ♢ Notifications
+        </a> -->
+
+    </nav>
+
+    <div class="sidebar-bottom">
+        <button id="logoutButton" class="logout-button">
+            ↪ Logout
+        </button>
+    </div>
+
+</aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="dashboard-main">
+
+            <!-- HEADER -->
+            <header class="dashboard-header">
+
+                <div>
+                    <h1>Classroom Management</h1>
+                    <p>View and manage campus classrooms.</p>
+                </div>
+
+                <div class="profile-area">
+
+                    <div class="profile-avatar">U</div>
+
+                    <div>
+                        <strong id="userName">User</strong>
+                        <p id="userRole">Campus Member</p>
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <!-- CLASSROOM SECTION -->
+            <section class="dashboard-section">
+
+                <div class="section-heading">
+                    <h2>Classroom Details</h2>
+                    <span id="classroomCount">Loading...</span>
+                </div>
+
+                <div id="classroomMessage"></div>
+
+
+                <!-- ================================= -->
+                <!-- ADD CLASSROOM FORM -->
+                <!-- ================================= -->
+
+                <div
+    id="addClassroomSection"
+    class="stat-card"
+    style="margin-bottom: 20px;"
+    data-roles="super_admin,campus_admin,hod,staff"
+>
+
+                    <h2>Add New Classroom</h2>
+
+                    <form id="classroomForm" style="margin-top: 20px;">
+
+                        <div style="margin-bottom: 15px;">
+
+                            <label for="roomNumber">Room Number</label>
+
+                            <input
+                                type="text"
+                                id="roomNumber"
+                                placeholder="Example: A101"
+                                required
+                                style="width: 100%; padding: 12px; margin-top: 8px;"
+                            >
+
+                        </div>
+
+
+                        <div style="margin-bottom: 15px;">
+
+                            <label for="building">Building</label>
+
+                            <input
+                                type="text"
+                                id="building"
+                                placeholder="Example: Main Block"
+                                style="width: 100%; padding: 12px; margin-top: 8px;"
+                            >
+
+                        </div>
+
+
+                        <div style="margin-bottom: 15px;">
+
+                            <label for="capacity">Capacity</label>
+
+                            <input
+                                type="number"
+                                id="capacity"
+                                placeholder="Enter classroom capacity"
+                                min="1"
+                                required
+                                style="width: 100%; padding: 12px; margin-top: 8px;"
+                            >
+
+                        </div>
+
+
+                        <div style="margin-bottom: 15px;">
+
+                            <label for="facilities">Facilities</label>
+
+                            <input
+                                type="text"
+                                id="facilities"
+                                placeholder="Example: Projector, AC, Wi-Fi"
+                                style="width: 100%; padding: 12px; margin-top: 8px;"
+                            >
+
+                        </div>
+
+
+                        <div style="margin-bottom: 15px;">
+
+                            <label for="classroomStatus">Status</label>
+
+                            <select
+                                id="classroomStatus"
+                                style="width: 100%; padding: 12px; margin-top: 8px;"
+                            >
+                                <option value="available">Available</option>
+                                <option value="maintenance">Maintenance</option>
+                            </select>
+
+                        </div>
+
+
+                        <button type="submit" class="logout-button">
+                            + Add Classroom
+                        </button>
+
+                    </form>
+
+                </div>
+
+
+                <!-- ================================= -->
+                <!-- CLASSROOM TABLE -->
+                <!-- ================================= -->
+
+                <div class="stat-card" style="margin-bottom: 20px;">
+
+                    <h2>Available Classrooms</h2>
+
+                    <div style="overflow-x: auto; margin-top: 20px;">
+
+                        <table style="width: 100%; border-collapse: collapse; text-align: left;">
+
+                            <thead>
+                                <tr>
+                                    <th>Room Number</th>
+                                    <th>Building</th>
+                                    <th>Capacity</th>
+                                    <th>Facilities</th>
+                                    <th>Status</th>
+                                    <th id="classroomActionsHeader">Actions</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="classroomTableBody">
+
+                                <tr>
+                                    <td colspan="6">Loading classrooms...</td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ================================= -->
+                <!-- EDIT CLASSROOM FORM -->
+                <!-- ================================= -->
+
+                <div
+    id="editClassroomContainer"
+    class="stat-card"
+    data-roles="super_admin,campus_admin,hod,staff"
+    style="display: none; margin-bottom: 20px;"
+>
+                    <h2>Edit Classroom</h2>
+
+                    <p style="margin-top: 8px; margin-bottom: 20px;">
+                        Update the classroom details below.
+                    </p>
+
+
+                    <form id="editClassroomForm">
+
+                        <!-- Hidden classroom ID -->
+                        <input
+                            type="hidden"
+                            id="editClassroomId"
+                        >
+
+
+                        <!-- Room Number -->
+                        <div style="margin-bottom: 15px;">
+
+                            <label for="editRoomNumber">Room Number</label>
+
+                            <input
+                                type="text"
+                                id="editRoomNumber"
+                                disabled
+                                style="width: 100%; padding: 12px; margin-top: 8px;"
+                            >
+
+                        </div>
+
+
+                        <!-- Building -->
+                        <div style="margin-bottom: 15px;">
+
+                            <label for="editBuilding">Building</label>
+
+                            <input
+                                type="text"
+                                id="editBuilding"
+                                placeholder="Enter building name"
+                                style="width: 100%; padding: 12px; margin-top: 8px;"
+                            >
+
+                        </div>
+
+
+                        <!-- Capacity -->
+                        <div style="margin-bottom: 15px;">
+
+                            <label for="editCapacity">Capacity</label>
+
+                            <input
+                                type="number"
+                                id="editCapacity"
+                                min="1"
+                                required
+                                style="width: 100%; padding: 12px; margin-top: 8px;"
+                            >
+
+                        </div>
+
+
+                        <!-- Facilities -->
+                        <div style="margin-bottom: 15px;">
+
+                            <label for="editFacilities">Facilities</label>
+
+                            <input
+                                type="text"
+                                id="editFacilities"
+                                placeholder="Example: Projector, AC, Wi-Fi"
+                                style="width: 100%; padding: 12px; margin-top: 8px;"
+                            >
+
+                        </div>
+
+
+                        <!-- Status -->
+                        <div style="margin-bottom: 15px;">
+
+                            <label for="editClassroomStatus">Status</label>
+
+                            <select
+                                id="editClassroomStatus"
+                                style="width: 100%; padding: 12px; margin-top: 8px;"
+                            >
+                                <option value="available">Available</option>
+                                <option value="maintenance">Maintenance</option>
+                            </select>
+
+                        </div>
+
+
+                        <!-- Buttons -->
+                        <button
+                            type="submit"
+                            class="logout-button"
+                        >
+                            Update Classroom
+                        </button>
+
+                        <button
+                            type="button"
+                            id="cancelEditButton"
+                            class="logout-button"
+                            style="margin-left: 10px; background: #475569;"
+                        >
+                            Cancel
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </section>
+
+
+            <!-- FOOTER -->
+            <footer class="dashboard-footer">
+                Smart Campus Management System © 2026
+            </footer>
+
+        </main>
+
+    </div>
+
+
+    <!-- JAVASCRIPT FILES -->
+    <script src="js/config.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/classrooms.js"></script>
+
+</body>
+</html>

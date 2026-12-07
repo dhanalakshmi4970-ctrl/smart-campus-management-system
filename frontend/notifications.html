@@ -1,0 +1,305 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Campus | Notifications</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        body {
+            margin: 0;
+        }
+
+        .notifications-page {
+            min-height: 100vh;
+            background: #0f172a;
+        }
+
+        .notifications-container {
+            padding: 25px;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .notification-header {
+            background: #1e293b;
+            padding: 20px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            color: white;
+        }
+
+        .notification-header h2 {
+            margin: 0 0 6px;
+        }
+
+        .notification-header p {
+            margin: 0;
+            color: #cbd5e1;
+        }
+
+        .back-dashboard-btn {
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            padding: 11px 18px;
+            border-radius: 7px;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .back-dashboard-btn:hover {
+            background: #1d4ed8;
+        }
+
+        .notification-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .notification-stat-card {
+            background: #1e293b;
+            padding: 22px;
+            border-radius: 12px;
+            color: white;
+        }
+
+        .notification-stat-card h3 {
+            font-size: 15px;
+            color: #cbd5e1;
+            margin-bottom: 10px;
+        }
+
+        .notification-stat-card p {
+            font-size: 28px;
+            font-weight: bold;
+            margin: 0;
+        }
+
+        .notification-panel {
+            background: #1e293b;
+            padding: 22px;
+            border-radius: 12px;
+            color: white;
+        }
+
+        .notification-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .notification-toolbar h2 {
+            margin: 0;
+        }
+
+        .notification-toolbar select {
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid #475569;
+            background: #0f172a;
+            color: white;
+            margin-right: 8px;
+        }
+
+        .read-all-btn {
+            background: #10b981;
+            color: white;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .read-all-btn:hover {
+            background: #059669;
+        }
+
+        .notification-card {
+            background: #0f172a;
+            border: 1px solid #334155;
+            border-left: 4px solid #64748b;
+            padding: 18px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .notification-card.unread {
+            border-left-color: #10b981;
+        }
+
+        .notification-card h3 {
+            margin: 0 0 8px;
+            font-size: 17px;
+        }
+
+        .notification-card p {
+            color: #cbd5e1;
+            margin: 5px 0;
+            line-height: 1.5;
+        }
+
+        .notification-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 14px;
+        }
+
+        .notification-category {
+            background: #334155;
+            color: #cbd5e1;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 12px;
+        }
+
+        .notification-status {
+            color: #10b981;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .mark-read-btn {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 8px 13px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .mark-read-btn:hover {
+            background: #1d4ed8;
+        }
+
+        .notification-empty {
+            text-align: center;
+            padding: 35px;
+            color: #cbd5e1;
+        }
+
+        #notificationMessage {
+            margin: 12px 0;
+            font-size: 14px;
+        }
+
+        @media (max-width: 600px) {
+            .notifications-container {
+                padding: 12px;
+            }
+
+            .notification-panel {
+                padding: 14px;
+            }
+
+            .notification-header {
+                padding: 16px;
+            }
+
+            .notification-toolbar > div {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="notifications-page">
+
+        <!-- HEADER -->
+        <header class="notification-header">
+
+            <div>
+                <h2>Notifications</h2>
+                <p>Stay updated with your campus activities</p>
+            </div>
+
+            <a href="dashboard.html" class="back-dashboard-btn">
+                ← Back to Dashboard
+            </a>
+
+        </header>
+
+        <!-- MAIN CONTENT -->
+        <main class="notifications-container">
+
+            <!-- STATISTICS -->
+            <div class="notification-stats">
+
+                <div class="notification-stat-card">
+                    <h3>Total Notifications</h3>
+                    <p id="totalNotifications">0</p>
+                </div>
+
+                <div class="notification-stat-card">
+                    <h3>Unread Notifications</h3>
+                    <p id="unreadCount">0</p>
+                </div>
+
+            </div>
+
+            <!-- NOTIFICATION PANEL -->
+            <div class="notification-panel">
+
+                <div class="notification-toolbar">
+
+                    <h2>My Notifications</h2>
+
+                    <div>
+                        <select id="notificationFilter">
+                            <option value="all">All Notifications</option>
+                            <option value="unread">Unread Only</option>
+                            <option value="read">Read Only</option>
+                        </select>
+
+                        <button
+                            type="button"
+                            class="read-all-btn"
+                            id="readAllBtn">
+                            Mark All as Read
+                        </button>
+                    </div>
+
+                </div>
+
+                <div id="notificationMessage"></div>
+
+                <!-- NOTIFICATION LIST -->
+                <div id="notificationList">
+
+                    <div class="notification-empty">
+                        Loading notifications...
+                    </div>
+
+                </div>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <!-- JAVASCRIPT FILES -->
+    <script src="js/config.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/notifications.js"></script>
+
+</body>
+</html>

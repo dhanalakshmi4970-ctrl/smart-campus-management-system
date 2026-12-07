@@ -1,0 +1,780 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gate Pass Management | Smart Campus</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .gate-container {
+            padding: 25px;
+        }
+
+        .gate-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .gate-header h1 {
+            margin-bottom: 5px;
+        }
+
+        .gate-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .gate-stat-card {
+            background: #1e293b;
+            padding: 22px;
+            border-radius: 12px;
+            border: 1px solid #334155;
+        }
+
+        .gate-stat-card h3 {
+            font-size: 14px;
+            color: #94a3b8;
+            margin-bottom: 10px;
+        }
+
+        .gate-stat-card p {
+            font-size: 27px;
+            font-weight: bold;
+            color: #10b981;
+        }
+
+        .gate-panel {
+            background: #1e293b;
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid #334155;
+            margin-bottom: 25px;
+        }
+
+        .gate-panel h2 {
+            margin-bottom: 20px;
+            font-size: 19px;
+        }
+
+        .gate-form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .gate-form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .gate-form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .gate-form-group label {
+            color: #cbd5e1;
+            font-size: 14px;
+        }
+
+        .gate-form-group input,
+        .gate-form-group textarea,
+        .gate-form-group select {
+            width: 100%;
+            padding: 12px;
+            background: #0f172a;
+            color: white;
+            border: 1px solid #475569;
+            border-radius: 7px;
+            outline: none;
+        }
+
+        .gate-form-group textarea {
+            min-height: 90px;
+            resize: vertical;
+        }
+
+        .gate-form-group input:focus,
+        .gate-form-group textarea:focus {
+            border-color: #10b981;
+        }
+
+        .gate-btn {
+            border: none;
+            padding: 10px 16px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-weight: 600;
+            margin: 3px;
+        }
+
+        .gate-btn-primary {
+            background: #10b981;
+            color: #0f172a;
+        }
+
+        .gate-btn-secondary {
+            background: #475569;
+            color: white;
+        }
+
+        .gate-btn-danger {
+            background: #ef4444;
+            color: white;
+        }
+
+        .gate-btn-warning {
+            background: #f59e0b;
+            color: #111827;
+        }
+
+        .gate-btn:hover {
+            opacity: 0.85;
+        }
+
+        .gate-table-wrapper {
+            overflow-x: auto;
+        }
+
+        .gate-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 850px;
+        }
+
+        .gate-table th,
+        .gate-table td {
+            padding: 13px;
+            text-align: left;
+            border-bottom: 1px solid #334155;
+            font-size: 13px;
+        }
+
+        .gate-table th {
+            color: #10b981;
+            background: #0f172a;
+        }
+
+        .gate-table td {
+            color: #e2e8f0;
+        }
+
+        .gate-status {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .status-pending {
+            background: #78350f;
+            color: #fde68a;
+        }
+
+        .status-approved {
+            background: #064e3b;
+            color: #6ee7b7;
+        }
+
+        .status-rejected {
+            background: #7f1d1d;
+            color: #fecaca;
+        }
+
+        .gate-message {
+            margin: 12px 0;
+            font-size: 14px;
+            min-height: 20px;
+        }
+
+        .gate-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .gate-toolbar input,
+        .gate-toolbar select {
+            padding: 10px;
+            background: #0f172a;
+            border: 1px solid #475569;
+            color: white;
+            border-radius: 7px;
+        }
+
+        .gate-empty {
+            text-align: center;
+            padding: 25px;
+            color: #94a3b8;
+        }
+
+        .gate-action-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+
+        .gate-action-buttons .gate-btn {
+            font-size: 11px;
+            padding: 7px 10px;
+        }
+
+        .gate-result {
+            margin-top: 18px;
+            padding: 18px;
+            background: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 9px;
+            display: none;
+        }
+
+        .gate-result img {
+            max-width: 220px;
+            background: white;
+            padding: 10px;
+            border-radius: 8px;
+            display: block;
+            margin: 15px auto;
+        }
+
+        .gate-result pre {
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            color: #cbd5e1;
+        }
+
+        .gate-result h3 {
+            margin-bottom: 12px;
+            color: #10b981;
+        }
+
+        .gate-note {
+            color: #94a3b8;
+            font-size: 12px;
+            margin-top: 8px;
+        }
+
+        @media (max-width: 700px) {
+            .gate-container {
+                padding: 15px;
+            }
+
+            .gate-form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gate-form-group.full-width {
+                grid-column: auto;
+            }
+
+            .gate-panel {
+                padding: 17px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- SIDEBAR -->
+      <aside class="sidebar">
+
+    <div class="sidebar-brand">
+        <h2>CollegeHub</h2>
+    </div>
+
+    <p class="nav-heading">MAIN MENU</p>
+
+    <nav class="sidebar-nav">
+
+        <a href="users.html" class="nav-link"
+   data-roles="super_admin,campus_admin">
+    ♙ User Management
+</a>
+
+        <a href="dashboard.html" class="nav-link"
+           data-roles="super_admin,campus_admin,hod,staff,student,security,maintenance,event_coordinator">
+            ▦ Dashboard
+        </a>
+
+        <a href="classrooms.html" class="nav-link"
+           data-roles="super_admin,campus_admin,hod,staff,student">
+            ▣ Classrooms
+        </a>
+
+        <a href="latecomers.html" class="nav-link"
+           data-roles="super_admin,campus_admin,hod,staff">
+            ◷ Latecomers
+        </a>
+
+        <a href="gate_passes.html" class="nav-link active"
+           data-roles="super_admin,campus_admin,hod,staff,student,security">
+            ↗ Gate Pass
+        </a>
+
+        <a href="events.html" class="nav-link"
+           data-roles="super_admin,campus_admin,hod,staff,student,event_coordinator">
+            ✦ College Events
+        </a>
+
+        <a href="hall_bookings.html" class="nav-link"
+           data-roles="super_admin,campus_admin,hod,staff,event_coordinator">
+            ▤ Hall Booking
+        </a>
+
+        <a href="complaints.html" class="nav-link"
+           data-roles="super_admin,campus_admin,hod,staff,student,maintenance">
+            ☏ Complaints
+        </a>
+
+        <a href="chatbot.html" class="nav-link"
+           data-roles="super_admin,campus_admin,hod,staff,student,security,maintenance,event_coordinator">
+            ✧ AI Assistant
+        </a>
+
+        <!-- <a href="notifications.html" class="nav-link"
+           data-roles="super_admin,campus_admin,hod,staff,student,security,maintenance,event_coordinator">
+            ♢ Notifications
+        </a> -->
+
+    </nav>
+
+    <div class="sidebar-bottom">
+        <button id="logoutButton" class="logout-button">
+            ↪ Logout
+        </button>
+    </div>
+
+</aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOP BAR -->
+        <header class="topbar">
+            <div>
+                <h2>Gate Pass Management</h2>
+                <br>
+                <p>Manage student gate pass requests and campus movement</p>
+            </div>
+
+            <!-- <div class="user-info">
+                <span id="userName">Loading...</span>
+                <span id="userRole"></span>
+            </div> -->
+        </header>
+
+        <div class="gate-container">
+
+            <!-- PAGE HEADER -->
+            <div class="gate-header">
+                <div>
+                    <h1>Gate Pass Management</h1>
+                    <p>Apply, approve and track student gate passes.</p>
+                </div>
+            </div>
+
+            <!-- STATISTICS -->
+            <div class="gate-stats" data-roles="super_admin,campus_admin,hod,staff">
+
+                <div class="gate-stat-card">
+                    <h3>Total Gate Passes</h3>
+                    <p id="totalGatePasses">0</p>
+                </div>
+
+                <div class="gate-stat-card">
+                    <h3>Pending Requests</h3>
+                    <p id="pendingGatePasses">0</p>
+                </div>
+
+                <div class="gate-stat-card">
+                    <h3>Approved Requests</h3>
+                    <p id="approvedGatePasses">0</p>
+                </div>
+
+                <div class="gate-stat-card">
+                    <h3>Rejected Requests</h3>
+                    <p id="rejectedGatePasses">0</p>
+                </div>
+
+                <div class="gate-stat-card">
+                    <h3>Late Returns</h3>
+                    <p id="lateReturnCount">0</p>
+                </div>
+
+            </div>
+
+            <!-- STATUS MESSAGE -->
+            <div id="gatePassMessage" class="gate-message"></div>
+
+            <!-- STUDENT APPLICATION FORM -->
+            <section class="gate-panel" id="gatePassFormSection">
+
+                <h2>Apply for Gate Pass</h2>
+
+                <form id="gatePassForm">
+
+                    <div class="gate-form-grid">
+
+                        <div class="gate-form-group full-width">
+                            <label for="gateReason">Reason for Leaving</label>
+                            <textarea
+                                id="gateReason"
+                                placeholder="Enter your reason for leaving campus"
+                                required></textarea>
+                        </div>
+
+                        <div class="gate-form-group">
+                            <label for="departureDate">Departure Date</label>
+                            <input
+                                type="date"
+                                id="departureDate"
+                                required>
+                        </div>
+
+                        <div class="gate-form-group">
+                            <label for="departureTime">Departure Time</label>
+                            <input
+                                type="time"
+                                id="departureTime"
+                                required>
+                        </div>
+
+                        <div class="gate-form-group">
+                            <label for="expectedReturnTime">
+                                Expected Return Time
+                            </label>
+                            <input
+                                type="time"
+                                id="expectedReturnTime">
+                        </div>
+
+                    </div>
+
+                    <p class="gate-note">
+                        Expected return time is optional.
+                    </p>
+
+                    <br>
+
+                    <button type="submit" class="gate-btn gate-btn-primary">
+                        Submit Gate Pass
+                    </button>
+
+                </form>
+
+            </section>
+
+            <!-- GPS LOCATION CHECK -->
+            <section class="gate-panel" id="locationCheckSection">
+
+                <h2>Campus GPS Location Check</h2>
+
+                <p>
+                    Check whether your current location is inside the
+                    configured campus boundary.
+                </p>
+
+                <br>
+
+                <button
+                    type="button"
+                    id="locationCheckBtn"
+                    class="gate-btn gate-btn-primary">
+                    Check My Location
+                </button>
+
+                <div id="locationResult" class="gate-result"></div>
+
+                <p class="gate-note">
+                    Location access requires browser permission and a secure
+                    context such as localhost or HTTPS.
+                </p>
+
+            </section>
+
+            <!-- GATE PASS RECORDS -->
+            <section class="gate-panel">
+
+                <h2>Gate Pass Records</h2>
+
+                <div class="gate-toolbar">
+
+                    <input
+                        type="text"
+                        id="gatePassSearch"
+                        placeholder="Search by student or reason...">
+
+                    <select id="gatePassFilter">
+                        <option value="all">All Statuses</option>
+                        <option value="pending">Pending</option>
+                        <option value="approved">Approved</option>
+                        <option value="rejected">Rejected</option>
+                    </select>
+
+                    <button
+                        type="button"
+                        id="refreshGatePassesBtn"
+                        class="gate-btn gate-btn-secondary">
+                        Refresh
+                    </button>
+
+                </div>
+
+                <div class="gate-table-wrapper">
+
+                    <table class="gate-table">
+
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Student</th>
+                                <th>Reason</th>
+                                <th>Departure Date</th>
+                                <th>Departure Time</th>
+                                <th>Return Time</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="gatePassTableBody">
+                            <tr>
+                                <td colspan="8" class="gate-empty">
+                                    Loading gate pass records...
+                                </td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+            <!-- QR CODE GENERATION -->
+            <section class="gate-panel" id="qrGenerationSection">
+
+                <h2>Generate Gate Pass QR Code</h2>
+
+                <p>
+                    Generate a QR code for an approved gate pass.
+                </p>
+
+                <br>
+
+                <div class="gate-form-grid">
+
+                    <div class="gate-form-group">
+                        <label for="qrPassId">Gate Pass ID</label>
+                        <input
+                            type="number"
+                            id="qrPassId"
+                            min="1"
+                            placeholder="Enter gate pass ID">
+                    </div>
+
+                </div>
+
+                <br>
+
+                <button
+                    type="button"
+                    id="generateQrBtn"
+                    class="gate-btn gate-btn-primary">
+                    Generate QR Code
+                </button>
+
+                <div id="qrResult" class="gate-result"></div>
+
+            </section>
+
+            <!-- SECURITY QR VERIFICATION -->
+            <section class="gate-panel" id="qrVerificationSection">
+
+                <h2>Security QR Verification</h2>
+
+                <p>
+                    Enter the QR token to verify an approved gate pass.
+                </p>
+
+                <br>
+
+                <div class="gate-form-group">
+                    <label for="qrTokenInput">QR Token</label>
+                    <textarea
+                        id="qrTokenInput"
+                        placeholder="Paste the QR token here"></textarea>
+                </div>
+
+                <br>
+
+                <button
+                    type="button"
+                    id="verifyQrBtn"
+                    class="gate-btn gate-btn-primary">
+                    Verify QR Code
+                </button>
+
+                <div id="qrVerificationResult" class="gate-result"></div>
+
+            </section>
+
+            <!-- SECURITY EXIT AND RETURN -->
+            <section class="gate-panel" id="securityTrackingSection">
+
+                <h2>Student Exit and Return Tracking</h2>
+
+                <p>
+                    Security personnel can record student exit and return
+                    after verifying the approved gate pass.
+                </p>
+
+                <br>
+
+                <div class="gate-form-grid">
+
+                    <div class="gate-form-group">
+                        <label for="trackingPassId">Gate Pass ID</label>
+                        <input
+                            type="number"
+                            id="trackingPassId"
+                            min="1"
+                            placeholder="Enter approved gate pass ID">
+                    </div>
+
+                </div>
+
+                <br>
+
+                <button
+                    type="button"
+                    id="recordExitBtn"
+                    class="gate-btn gate-btn-warning">
+                    Record Student Exit
+                </button>
+
+                <button
+                    type="button"
+                    id="recordReturnBtn"
+                    class="gate-btn gate-btn-primary">
+                    Record Student Return
+                </button>
+
+                <div id="trackingResult" class="gate-result"></div>
+
+            </section>
+
+            <!-- JOURNEY REPORT -->
+            <section class="gate-panel" id="journeySection">
+
+                <h2>Gate Pass Journey Report</h2>
+
+                <p>
+                    View departure, exit, return and total time spent
+                    outside campus.
+                </p>
+
+                <br>
+
+                <div class="gate-form-grid">
+
+                    <div class="gate-form-group">
+                        <label for="journeyPassId">Gate Pass ID</label>
+                        <input
+                            type="number"
+                            id="journeyPassId"
+                            min="1"
+                            placeholder="Enter gate pass ID">
+                    </div>
+
+                </div>
+
+                <br>
+
+                <button
+                    type="button"
+                    id="viewJourneyBtn"
+                    class="gate-btn gate-btn-primary">
+                    View Journey Report
+                </button>
+
+                <div id="journeyResult" class="gate-result"></div>
+
+            </section>
+
+            <!-- LATE RETURN ALERTS -->
+            <section class="gate-panel" id="lateReturnSection">
+
+                <h2>Late Return Alerts</h2>
+
+                <p>
+                    View approved gate passes where students have exited
+                    but have not returned after their expected return time.
+                </p>
+
+                <br>
+
+                <button
+                    type="button"
+                    id="refreshLateReturnsBtn"
+                    class="gate-btn gate-btn-primary">
+                    Refresh Late Return Alerts
+                </button>
+
+                <div class="gate-table-wrapper" style="margin-top: 18px;">
+
+                    <table class="gate-table">
+
+                        <thead>
+                            <tr>
+                                <th>Gate Pass ID</th>
+                                <th>Student</th>
+                                <th>Reason</th>
+                                <th>Expected Return</th>
+                                <th>Exit Time</th>
+                                <th>Late By (Minutes)</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="lateReturnTableBody">
+                            <tr>
+                                <td colspan="6" class="gate-empty">
+                                    Loading late return alerts...
+                                </td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+</div>
+
+<!-- JAVASCRIPT FILES -->
+<script src="js/config.js"></script>
+<script src="js/app.js"></script>
+<script src="js/gate_passes.js"></script>
+
+</body>
+</html>

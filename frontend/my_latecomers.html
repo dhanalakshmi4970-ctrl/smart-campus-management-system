@@ -1,0 +1,368 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Latecomer Records | Smart Campus</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+  
+<style>
+.my-late-content {
+    padding: 25px;
+    color: #f8fafc;
+}
+
+.my-late-heading {
+    margin-bottom: 22px;
+}
+
+.my-late-heading h1 {
+    color: #f8fafc;
+    margin-bottom: 7px;
+}
+
+.my-late-heading p {
+    color: #94a3b8;
+}
+
+.my-late-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 24px;
+}
+
+.my-late-stat {
+    background: #1e293b;
+    color: #f8fafc;
+    padding: 22px;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+    border: 1px solid #334155;
+}
+
+.my-late-stat p {
+    margin: 0 0 10px;
+    color: #94a3b8;
+}
+
+.my-late-stat h2 {
+    margin: 0;
+    font-size: 30px;
+    color: #10b981;
+}
+
+.my-late-card {
+    background: #1e293b;
+    color: #f8fafc;
+    padding: 22px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+    border: 1px solid #334155;
+}
+
+.my-late-card h2 {
+    margin: 0 0 8px;
+    color: #f8fafc;
+}
+
+.my-late-card > p {
+    color: #94a3b8;
+    margin-bottom: 18px;
+}
+
+.my-late-search {
+    width: 100%;
+    max-width: 380px;
+    padding: 11px 13px;
+    border: 1px solid #475569;
+    border-radius: 7px;
+    background: #0f172a;
+    color: #f8fafc;
+    margin-bottom: 16px;
+    font-size: 14px;
+}
+
+.my-late-search:focus {
+    outline: none;
+    border-color: #10b981;
+}
+
+.my-late-table-wrapper {
+    overflow-x: auto;
+    background: #1e293b;
+    border-radius: 8px;
+}
+
+.my-late-table {
+    width: 100%;
+    min-width: 720px;
+    border-collapse: collapse;
+    color: #f8fafc;
+}
+
+.my-late-table th {
+    background: #065f46;
+    color: #f8fafc;
+    padding: 13px 12px;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.my-late-table td {
+    padding: 13px 12px;
+    border-bottom: 1px solid #334155;
+    color: #cbd5e1;
+}
+
+.my-late-table tbody tr:nth-child(even) {
+    background: #0f172a;
+}
+
+.my-late-table tbody tr:hover {
+    background: #334155;
+}
+
+#myLateMessage {
+    display: none;
+    padding: 12px;
+    border-radius: 7px;
+    margin-bottom: 16px;
+}
+
+#myLateMessage.error {
+    display: block;
+    color: #fecaca;
+    background: #7f1d1d;
+}
+
+#myLateMessage.success {
+    display: block;
+    color: #a7f3d0;
+    background: #064e3b;
+}
+
+.my-late-empty {
+    text-align: center;
+    padding: 25px !important;
+    color: #94a3b8;
+}
+
+@media (max-width: 650px) {
+    .my-late-content {
+        padding: 15px;
+    }
+
+    .my-late-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .my-late-card {
+        padding: 16px;
+    }
+}
+</style>
+
+</head>
+
+<body>
+
+    <div class="dashboard-container">
+
+        <!-- SIDEBAR -->
+        
+<aside class="sidebar">
+
+    <div class="sidebar-brand">
+        <h2>CollegeHub</h2>
+    </div>
+
+
+    <p class="nav-heading">MAIN MENU</p>
+
+
+    <nav class="sidebar-nav">
+
+        <a href="dashboard.html"
+           class="nav-link"
+           data-roles="student,staff,hod,super_admin,campus_admin,admin,security,maintenance,event_coordinator">
+            ▦  Dashboard
+        </a>
+
+        <a href="classrooms.html"
+           class="nav-link"
+           data-roles="student,staff,hod,super_admin,campus_admin,admin">
+            ▣  Classrooms
+        </a>
+
+        <a href="latecomers.html"
+           class="nav-link active"
+           data-roles="student,staff,hod,super_admin,campus_admin,admin">
+            ◷  Latecomers
+        </a>
+
+        <a href="hall_bookings.html"
+           class="nav-link"
+           data-roles="staff,hod,super_admin,campus_admin,admin,event_coordinator">
+            ▤ Hall Booking
+        </a>
+
+        <a href="gate_passes.html"
+           class="nav-link"
+           data-roles="student,staff,hod,super_admin,campus_admin,admin,security">
+            ↗ Gate Pass
+        </a>
+
+        <a href="events.html"
+           class="nav-link"
+           data-roles="student,staff,hod,super_admin,campus_admin,admin,event_coordinator">
+            ✦ College Events
+        </a>
+
+        <a href="complaints.html"
+           class="nav-link"
+           data-roles="student,staff,hod,super_admin,campus_admin,admin,maintenance">
+            ☏ Complaints
+        </a>
+
+        <a href="chatbot.html"
+           class="nav-link"
+           data-roles="student,staff,hod,super_admin,campus_admin,admin,security,maintenance,event_coordinator">
+            ✧ AI Assistant
+        </a>
+
+        <!-- <a href="notifications.html"
+           class="nav-link"
+           data-roles="student,staff,hod,super_admin,campus_admin,admin,security,maintenance,event_coordinator">
+            ♢ Notifications
+        </a> -->
+
+    </nav>
+
+    <div class="sidebar-bottom">
+        <button id="logoutButton" class="logout-button">
+            Logout
+        </button>
+    </div>
+
+</aside>
+
+
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <!-- TOP HEADER -->
+            <header class="topbar">
+
+                <div>
+                    <h2>My Latecomer Records</h2>
+                </div>
+                <br>
+
+                 <div class="profile-info">
+                    <!-- <span id="userName">Student</span> -->
+                    <!-- <span id="userRole">Student</span>  -->
+                    <!-- <div class="profile-avatar">S</div> -->
+
+                    <!-- <button id="logoutButton" type="button">
+                        Logout
+                    </button> -->
+                </div>
+
+            </header>
+
+
+            <!-- PAGE CONTENT -->
+            <section class="my-late-content">
+
+                <div class="my-late-heading">
+                    <h3>My Late Arrival History</h3>
+                    <p>
+                        View your recorded late arrivals and check
+                        your attendance-related arrival history.
+                    </p>
+                </div>
+
+
+                <!-- STATISTICS -->
+                <div class="my-late-stats">
+
+                    <div class="my-late-stat">
+                        <p>Total Late Records</p>
+                        <h2 id="myTotalLatecomers">0</h2>
+                    </div>
+
+                    <div class="my-late-stat">
+                        <p>Late Records Today</p>
+                        <h2 id="myTodayLatecomers">0</h2>
+                    </div>
+
+                </div>
+
+
+                <!-- RECORDS -->
+                <div class="my-late-card">
+
+                    <h2>My Late Arrival Records</h2>
+
+                    <p>
+                        These records are visible only to your student account.
+                    </p>
+
+                    <div id="myLateMessage"></div>
+
+                    <input
+                        type="text"
+                        id="myLateSearch"
+                        class="my-late-search"
+                        placeholder="Search by date or reason..."
+                        aria-label="Search my latecomer records"
+                    >
+
+                    <div class="my-late-table-wrapper">
+
+                        <table class="my-late-table">
+
+                            <thead>
+                                <tr>
+                                    <th>Record ID</th>
+                                    <th>Date</th>
+                                    <th>Arrival Time</th>
+                                    <th>Minutes Late</th>
+                                    <th>Reason</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="myLateTableBody">
+                                <tr>
+                                    <td colspan="5" class="my-late-empty">
+                                        Loading your records...
+                                    </td>
+                                </tr>
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="js/config.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/my_latecomers.js"></script>
+
+</body>
+</html>

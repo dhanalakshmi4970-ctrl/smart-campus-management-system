@@ -1,0 +1,701 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Campus | AI Chatbot</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        /* ==================================
+           CHATBOT MAIN LAYOUT
+        ================================== */
+
+        .chatbot-container {
+            display: flex;
+            width: 100%;
+            height: calc(100vh - 155px);
+            min-height: 450px;
+            margin: 15px 0;
+            background: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 14px;
+            overflow: hidden;
+            box-sizing: border-box;
+        }
+
+        /* ==================================
+           LEFT CHAT HISTORY PANEL
+        ================================== */
+
+        .chat-history-panel {
+            width: 260px;
+            min-width: 260px;
+            flex: 0 0 260px;
+            background: #111827;
+            border-right: 1px solid #334155;
+            display: flex;
+            flex-direction: column;
+            padding: 18px 12px;
+            box-sizing: border-box;
+            min-height: 0;
+        }
+
+        .history-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            padding: 0 7px;
+        }
+
+        .history-header h3 {
+            color: #f1f5f9;
+            font-size: 17px;
+            margin: 0;
+        }
+
+        .history-icon {
+            font-size: 20px;
+        }
+
+        .history-label {
+            color: #64748b;
+            font-size: 11px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            padding: 0 8px;
+            margin-bottom: 12px;
+        }
+
+        .chat-history-list {
+            flex: 1 1 auto;
+            min-height: 0;
+            overflow-y: auto;
+        }
+
+        .history-empty {
+            color: #64748b;
+            font-size: 13px;
+            line-height: 1.6;
+            padding: 10px 8px;
+        }
+
+        .history-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 11px 9px;
+            margin-bottom: 5px;
+            color: #cbd5e1;
+            border-radius: 8px;
+            font-size: 13px;
+            cursor: pointer;
+            overflow: hidden;
+        }
+
+        .history-item:hover {
+            background: #1e293b;
+        }
+
+        .history-item.active {
+            background: #263449;
+            color: #10b981;
+        }
+
+        .history-item span {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .history-footer {
+            border-top: 1px solid #334155;
+            padding: 13px 7px 0;
+            color: #64748b;
+            font-size: 11px;
+        }
+
+        /* ==================================
+           RIGHT CHAT WORKSPACE
+        ================================== */
+
+        .chat-workspace {
+            flex: 1 1 0%;
+            width: 0;
+            min-width: 0;
+            min-height: 0;
+            display: flex;
+            flex-direction: column;
+            background: #0f172a;
+            overflow: hidden;
+            box-sizing: border-box;
+        }
+
+        .chat-header {
+            flex: 0 0 auto;
+            padding: 18px 24px;
+            background: #0f172a;
+            border-bottom: 1px solid #334155;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .chat-header h2 {
+            color: #10b981;
+            font-size: 19px;
+            margin: 0 0 5px;
+        }
+
+        .chat-header p {
+            color: #94a3b8;
+            font-size: 12px;
+            margin: 0;
+        }
+
+        .chat-header-icon {
+            font-size: 27px;
+        }
+
+        /* ==================================
+           CHAT MESSAGES
+        ================================== */
+
+        #chatMessages {
+            flex: 1 1 0%;
+            min-width: 0;
+            min-height: 0;
+            height: 0;
+            width: 100%;
+            box-sizing: border-box;
+
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            gap: 16px;
+
+            padding: 25px 30px;
+
+            overflow-y: auto;
+            overflow-x: hidden;
+
+            scroll-behavior: auto;
+        }
+
+        #chatMessages > .message {
+            display: block;
+            position: relative;
+            flex: 0 0 auto;
+
+            width: fit-content;
+            max-width: 80%;
+
+            min-height: 0;
+            margin: 0;
+            padding: 13px 16px;
+
+            font-size: 14px;
+            line-height: 1.6;
+
+            white-space: normal;
+            overflow-wrap: anywhere;
+            word-break: normal;
+
+            box-sizing: border-box;
+            border-radius: 12px;
+        }
+
+        #chatMessages > .bot-message {
+            align-self: flex-start;
+            background: #263449;
+            color: #f1f5f9;
+        }
+
+        #chatMessages > .user-message {
+            align-self: flex-end;
+            background: #047857;
+            color: #ffffff;
+        }
+
+        #chatMessages .chatbot-identity {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 8px;
+            font-size: 13px;
+            color: #94a3b8;
+        }
+
+        #chatMessages .chatbot-identity strong {
+            color: #10b981;
+        }
+
+        #chatMessages .chatbot-identity span {
+            background: #334155;
+            padding: 2px 7px;
+            border-radius: 10px;
+            font-size: 11px;
+        }
+
+        #chatMessages .chatbot-answer {
+            display: block;
+            width: 100%;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            line-height: 1.6;
+        }
+
+        #chatMessages .chatbot-source {
+            display: block;
+            margin-top: 10px;
+            font-size: 11px;
+            color: #94a3b8;
+        }
+
+        #chatMessages .chat-results,
+        #chatMessages .chat-record {
+            width: 100%;
+            max-width: 100%;
+            box-sizing: border-box;
+        }
+
+        #chatMessages .chat-results h4 {
+            color: #10b981;
+            font-size: 14px;
+            margin: 8px 0;
+        }
+
+        #chatMessages .chat-record {
+            background: #1e293b;
+            border: 1px solid #475569;
+            border-radius: 8px;
+            padding: 8px 11px;
+            margin: 6px 0;
+        }
+
+        #chatMessages .chat-record-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin: 0;
+            padding: 0;
+            line-height: 1.4;
+            font-size: 13px;
+            overflow-wrap: anywhere;
+        }
+
+        #chatMessages .chat-record-row strong {
+            color: #10b981;
+        }
+
+        #chatMessages .chat-record-row span {
+            color: #f1f5f9;
+        }
+
+        #chatMessages .chat-no-records {
+            margin: 8px 0;
+            font-size: 13px;
+        }
+
+        /* ==================================
+           ERROR MESSAGE
+        ================================== */
+
+        .chat-error {
+            flex: 0 0 auto;
+            color: #fca5a5;
+            padding: 5px 25px;
+            background: #0f172a;
+            font-size: 13px;
+        }
+
+        /* ==================================
+           SUGGESTIONS
+        ================================== */
+
+        .suggestions {
+            flex: 0 0 auto;
+            padding: 12px 25px;
+            background: #0f172a;
+            border-top: 1px solid #1e293b;
+        }
+
+        .suggestions p {
+            color: #94a3b8;
+            font-size: 12px;
+            margin: 0 0 10px;
+        }
+
+        .suggestion-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .suggestion-buttons button {
+            background: #1e293b;
+            color: #cbd5e1;
+            border: 1px solid #475569;
+            border-radius: 20px;
+            padding: 7px 12px;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .suggestion-buttons button:hover {
+            background: #334155;
+            border-color: #10b981;
+        }
+
+        /* ==================================
+           CHAT INPUT
+        ================================== */
+
+        .chat-input-area {
+            flex: 0 0 auto;
+            display: flex;
+            gap: 12px;
+            padding: 17px 24px;
+            background: #0f172a;
+            border-top: 1px solid #334155;
+            box-sizing: border-box;
+        }
+
+        .chat-input-area input {
+            flex: 1;
+            min-width: 0;
+            padding: 14px 16px;
+            border-radius: 10px;
+            border: 1px solid #475569;
+            background: #1e293b;
+            color: white;
+            outline: none;
+            font-size: 14px;
+        }
+
+        .chat-input-area input:focus {
+            border-color: #10b981;
+        }
+
+        .chat-input-area button {
+            padding: 12px 23px;
+            background: #10b981;
+            color: #052e24;
+            border: none;
+            border-radius: 9px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .chat-input-area button:hover {
+            background: #34d399;
+        }
+
+        .chat-input-area button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* ==================================
+           RESPONSIVE DESIGN
+        ================================== */
+
+        @media (max-width: 850px) {
+
+            /* Hide history to give chat full width */
+            .chat-history-panel {
+                display: none !important;
+            }
+
+            .chatbot-container {
+                width: 100%;
+                margin: 8px 0;
+                min-height: 450px;
+                height: calc(100vh - 105px);
+            }
+
+            .chat-workspace {
+                flex: 1 1 100%;
+                width: 100%;
+            }
+
+            #chatMessages {
+                padding: 18px;
+            }
+        }
+
+        @media (max-width: 600px) {
+
+            .chatbot-container {
+                min-height: 400px;
+            }
+
+            .chat-header {
+                padding: 14px;
+            }
+
+            .chat-header h2 {
+                font-size: 16px;
+            }
+
+            #chatMessages {
+                padding: 14px;
+            }
+
+            #chatMessages > .message {
+                max-width: 92%;
+            }
+
+            .suggestions {
+                padding: 10px 12px;
+            }
+
+            .chat-input-area {
+                padding: 12px;
+                gap: 8px;
+            }
+
+            .chat-input-area input {
+                padding: 12px;
+            }
+
+            .chat-input-area button {
+                padding: 10px 14px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+    <div class="sidebar-brand">
+        <h2>CollegeHub</h2>
+    </div>
+
+    <p class="nav-heading">MAIN MENU</p>
+
+    <nav class="sidebar-nav">
+
+        <a href="users.html" class="nav-link"
+   data-roles="super_admin,campus_admin">
+    ♙ User Management
+</a>
+
+        <a href="dashboard.html" class="nav-link"
+           data-roles="super_admin,campus_admin,hod,staff,student,security,maintenance,event_coordinator">
+            ▦ Dashboard
+        </a>
+
+        <a href="classrooms.html" class="nav-link"
+           data-roles="super_admin,campus_admin,hod,staff,student">
+            ▣ Classrooms
+        </a>
+
+        <a href="latecomers.html" class="nav-link"
+           data-roles="super_admin,campus_admin,hod,staff">
+            ◷ Latecomers
+        </a>
+
+        <a href="gate_passes.html" class="nav-link"
+           data-roles="super_admin,campus_admin,hod,staff,student,security">
+            ↗ Gate Pass
+        </a>
+
+        <a href="events.html" class="nav-link"
+           data-roles="super_admin,campus_admin,hod,staff,student,event_coordinator">
+            ✦ College Events
+        </a>
+
+        <a href="hall_bookings.html" class="nav-link"
+           data-roles="super_admin,campus_admin,hod,staff,event_coordinator">
+            ▤ Hall Booking
+        </a>
+
+        <a href="complaints.html" class="nav-link"
+           data-roles="super_admin,campus_admin,hod,staff,student,maintenance">
+            ☏ Complaints
+        </a>
+
+        <a href="chatbot.html" class="nav-link active"
+           data-roles="super_admin,campus_admin,hod,staff,student,security,maintenance,event_coordinator">
+            ✧ AI Assistant
+        </a>
+
+        <!-- <a href="notifications.html" class="nav-link"
+           data-roles="super_admin,campus_admin,hod,staff,student,security,maintenance,event_coordinator">
+            ♢ Notifications
+        </a> -->
+
+    </nav>
+
+    <div class="sidebar-bottom">
+        <button id="logoutButton" class="logout-button">
+            ↪ Logout
+        </button>
+    </div>
+
+</aside>
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <h1>AI Campus Assistant</h1>
+        </header>
+
+        <!-- CHATBOT -->
+
+        <section class="chatbot-container">
+
+            <!-- CHAT HISTORY -->
+
+            <aside class="chat-history-panel">
+
+                <div class="history-header">
+                    <h3>Chat History</h3>
+                    <span class="history-icon">💬</span>
+                </div>
+
+                <div class="history-label">
+                    CONVERSATIONS
+                </div>
+
+                <div class="chat-history-list" id="chatHistoryList">
+
+                    <p class="history-empty">
+                        Your previous conversations will appear here.
+                    </p>
+
+                </div>
+
+                <div class="history-footer">
+                    Smart Campus AI Assistant
+                </div>
+
+            </aside>
+
+            <!-- CHAT WORKSPACE -->
+
+            <div class="chat-workspace">
+
+                <div class="chat-header">
+
+                    <div>
+                        <h2>🤖 Smart Campus Assistant</h2>
+
+                        <p>
+                            Your intelligent campus assistant.
+                            Ask me anything!
+                        </p>
+                    </div>
+
+                    <span class="chat-header-icon">✨</span>
+
+                </div>
+
+                <!-- CHAT MESSAGES -->
+
+                <div class="chat-messages" id="chatMessages">
+
+                    <div class="message bot-message">
+                        Hello! 👋 Welcome to Smart Campus.
+
+                        How can I help you today?
+                    </div>
+
+                </div>
+
+                <!-- ERROR MESSAGE -->
+
+                <div id="chatError" class="chat-error"></div>
+
+                <!-- QUESTION SUGGESTIONS -->
+
+                <div class="suggestions">
+
+                    <p>Suggested questions</p>
+
+                    <div class="suggestion-buttons">
+
+                        <button
+                            type="button"
+                            data-question="What is my complaint status?">
+                            Complaint Status
+                        </button>
+
+                        <button
+                            type="button"
+                            data-question="What is my gate pass status?">
+                            Gate Pass Status
+                        </button>
+
+                        <button
+                            type="button"
+                            data-question="Show upcoming events">
+                            Upcoming Events
+                        </button>
+
+                        <button
+                            type="button"
+                            data-question="Show my registered events">
+                            My Registrations
+                        </button>
+
+                        <button
+                            type="button"
+                            data-question="What is my hall booking status?">
+                            Hall Booking
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- CHAT INPUT -->
+
+                <form class="chat-input-area" id="chatForm">
+
+                    <input
+                        type="text"
+                        id="chatInput"
+                        placeholder="Message Smart Campus AI..."
+                        autocomplete="off"
+                        required
+                    >
+
+                    <button type="submit" id="sendBtn">
+                        Send ➤
+                    </button>
+
+                </form>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<!-- JAVASCRIPT FILES -->
+
+<script src="js/config.js"></script>
+<script src="js/app.js"></script>
+<script src="js/chatbot.js"></script>
+
+</body>
+</html>

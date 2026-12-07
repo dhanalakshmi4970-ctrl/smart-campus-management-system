@@ -1,0 +1,1124 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Campus | Dashboard</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        /* =====================================
+           PROFILE WINDOW
+        ===================================== */
+
+        .profile-area {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+
+        .profile-button {
+            border: none;
+            background: transparent;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            text-align: left;
+            color: inherit;
+            font: inherit;
+        }
+
+        .profile-avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: #315efb;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .profile-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.55);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .profile-modal-content {
+            background: white;
+            width: 100%;
+            max-width: 650px;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 25px;
+            border-radius: 12px;
+            color: #222;
+        }
+
+        .profile-modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .profile-close {
+            border: none;
+            background: transparent;
+            font-size: 25px;
+            cursor: pointer;
+        }
+
+        .profile-form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .profile-form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .profile-form-group input {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .profile-form-group input:disabled {
+            background: #eeeeee;
+            color: #666;
+        }
+
+        .profile-section-title {
+            grid-column: 1 / -1;
+            margin-top: 15px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .profile-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .profile-actions button {
+            padding: 10px 18px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        #saveProfileButton {
+            background: #315efb;
+            color: white;
+        }
+
+        #cancelProfileButton {
+            background: #e5e5e5;
+            color: #222;
+        }
+
+        #profileMessage {
+            margin-top: 12px;
+        }
+
+
+        /* =====================================
+           NOTIFICATION POPUP
+        ===================================== */
+
+        .notification-wrapper {
+            position: relative;
+        }
+
+        .notification-bell {
+            position: relative;
+            width: 44px;
+            height: 44px;
+            border: none;
+            border-radius: 50%;
+            background: #f1f3f9;
+            cursor: pointer;
+            font-size: 21px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .notification-bell:hover {
+            background: #e4e9f7;
+        }
+
+        .notification-count {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            min-width: 18px;
+            height: 18px;
+            padding: 0 4px;
+            border-radius: 50px;
+            background: #e53935;
+            color: white;
+            font-size: 11px;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        
+.notification-popup {
+    display: none;
+    position: absolute;
+    top: 55px;
+    right: 0;
+    width: 360px;
+    max-width: calc(100vw - 30px);
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+    z-index: 5000;
+    overflow: hidden;
+    color: #f8fafc;
+}
+
+
+        .notification-popup.show {
+            display: block;
+        }
+
+        .notification-popup-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px;
+            border-bottom: 1px solid #eeeeee;
+        }
+
+        .notification-popup-header h3 {
+            margin: 0;
+            font-size: 17px;
+        }
+
+        .notification-popup-header button {
+    border: none;
+    background: transparent;
+    color: #f8fafc;
+    cursor: pointer;
+    font-size: 19px;
+}
+        .notification-popup-list {
+            max-height: 350px;
+            overflow-y: auto;
+        }
+
+        .notification-item {
+            padding: 14px 16px;
+            border-bottom: 1px solid #eeeeee;
+        }
+
+        .notification-item.unread {
+            background: #f2f6ff;
+        }
+
+        .notification-item h4 {
+            margin: 0 0 6px;
+            font-size: 14px;
+        }
+
+        .notification-item p {
+            margin: 0 0 7px;
+            font-size: 13px;
+            line-height: 1.5;
+            color: #555;
+            overflow-wrap: anywhere;
+        }
+
+        .notification-item small {
+            color: #888;
+            font-size: 11px;
+        }
+
+        .notification-read-button {
+            display: block;
+            margin-top: 8px;
+            border: none;
+            background: transparent;
+            color: #315efb;
+            cursor: pointer;
+            font-size: 12px;
+            padding: 0;
+        }
+
+        .notification-empty,
+        .notification-loading,
+        .notification-error {
+            padding: 25px 15px;
+            text-align: center;
+            font-size: 13px;
+            color: #777;
+        }
+
+        .notification-popup-footer {
+            padding: 12px 16px;
+            text-align: center;
+            border-top: 1px solid #eeeeee;
+        }
+
+        .notification-popup-footer a {
+            color: #315efb;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        @media (max-width: 600px) {
+
+            .profile-form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .notification-popup {
+                right: -55px;
+            }
+        }
+    </style>
+
+</head>
+
+
+<body class="dashboard-body">
+
+<div class="dashboard-layout">
+
+
+    <!-- =====================================
+         SIDEBAR
+    ====================================== -->
+
+    <aside class="sidebar">
+
+        <div class="sidebar-brand">
+            <h2>CollegeHub</h2>
+        </div>
+
+        <p class="nav-heading">MAIN MENU</p>
+
+        <nav class="sidebar-nav">
+
+            <a href="users.html" class="nav-link"
+   data-roles="super_admin,campus_admin">
+    ♙ User Management
+</a>
+
+            <a href="dashboard.html"
+               class="nav-link active"
+               data-roles="super_admin,campus_admin,hod,staff,student,security,maintenance,event_coordinator">
+                ▦ Dashboard
+            </a>
+
+            <a href="classrooms.html"
+               class="nav-link"
+               data-roles="super_admin,campus_admin,hod,staff,student">
+                ▣ Classrooms
+            </a>
+
+            <a href="latecomers.html"
+               class="nav-link"
+               data-roles="super_admin,campus_admin,hod,staff">
+                ◷ Latecomers
+            </a>
+
+            <a href="gate_passes.html"
+               class="nav-link"
+               data-roles="super_admin,campus_admin,hod,staff,student,security">
+                ↗ Gate Pass
+            </a>
+
+
+            <a href="events.html"
+               class="nav-link"
+               data-roles="super_admin,campus_admin,hod,staff,student,event_coordinator">
+                ✦ College Events
+        </a>
+
+            <a href="hall_bookings.html"
+               class="nav-link"
+               data-roles="super_admin,campus_admin,hod,staff,event_coordinator">
+                ▤ Hall Booking
+            </a>
+
+            <a href="complaints.html"
+               class="nav-link"
+               data-roles="super_admin,campus_admin,hod,staff,student,maintenance">
+                ☏ Complaints
+            </a>
+
+            <a href="chatbot.html"
+               class="nav-link"
+               data-roles="super_admin,campus_admin,hod,staff,student,security,maintenance,event_coordinator">
+                ✧ AI Assistant
+            </a>
+
+            <!-- <a href="notifications.html"
+               class="nav-link"
+               data-roles="super_admin,campus_admin,hod,staff,student,security,maintenance,event_coordinator">
+                ♢ Notifications
+            </a> -->
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <button id="logoutButton" class="logout-button">
+                ↪ Logout
+            </button>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- =====================================
+         MAIN CONTENT
+    ====================================== -->
+
+    <main class="dashboard-main">
+
+
+        <!-- HEADER -->
+
+        <header class="dashboard-header">
+
+            <div>
+                <h1>Overview</h1>
+                <p>Welcome to your Smart Campus Management System.</p>
+            </div>
+
+
+            <div class="header-actions">
+
+
+                <!-- NOTIFICATION BELL AND POPUP -->
+
+                <div class="notification-wrapper">
+
+                    <button type="button"
+                            class="notification-bell"
+                            id="notificationBell"
+                            title="View Notifications"
+                            aria-label="View notifications"
+                            aria-expanded="false">
+
+                        🔔
+
+                        <span class="notification-count"
+                              id="notificationCount">
+                            0
+                        </span>
+
+                    </button>
+
+
+                    <div class="notification-popup"
+                         id="notificationPopup">
+
+                        <div class="notification-popup-header">
+
+                            <h3>Notifications</h3>
+
+                            <button type="button"
+                                    id="closeNotificationPopup"
+                                    aria-label="Close notifications">
+                                &times;
+                            </button>
+
+                        </div>
+
+
+                        <div class="notification-popup-list"
+                             id="dashboardNotificationList">
+
+                            <div class="notification-loading">
+                                Loading notifications...
+                            </div>
+
+                        </div>
+
+
+                        <div class="notification-popup-footer">
+
+                            <a href="notifications.html">
+                                View All Notifications
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- USER PROFILE -->
+
+                <div class="profile-area">
+
+                    <button type="button"
+                            class="profile-button"
+                            id="openProfileButton"
+                            title="View and edit my profile">
+
+                        <div class="profile-avatar" id="profileAvatar">
+                            U
+                        </div>
+
+                        <div>
+                            <strong id="userName">Loading...</strong>
+                            <p id="userRole">Campus Member</p>
+                        </div>
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- WELCOME BANNER -->
+
+        <section class="welcome-banner">
+
+            <div>
+
+                <p>SMART CAMPUS MANAGEMENT</p>
+
+                <h2 id="welcomeHeading">
+                    Welcome to your campus!
+                </h2>
+
+                <span id="welcomeDescription">
+                    Manage your campus activities easily from one place.
+                </span>
+
+            </div>
+
+            <div class="banner-icon">
+                🎓
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================
+             STUDENT ACADEMIC PROFILE SECTION REMOVED
+             Academic information remains inside
+             the My Profile popup.
+        ====================================== -->
+
+
+
+        <!-- CAMPUS OVERVIEW - ADMIN ONLY -->
+
+        <section class="dashboard-section"
+                 id="campusOverviewSection"
+                 style="display:none;">
+
+            <div class="section-heading">
+
+                <h2>Campus Overview</h2>
+
+                <span id="statsStatus">
+                    Loading data...
+                </span>
+
+            </div>
+
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-icon">♙</div>
+                    <p>Total Users</p>
+                    <h3 id="totalUsers">--</h3>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">♟</div>
+                    <p>Students</p>
+                    <h3 id="totalStudents">--</h3>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">◷</div>
+                    <p>Latecomers Today</p>
+                    <h3 id="latecomersToday">--</h3>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">▣</div>
+                    <p>Available Classrooms</p>
+                    <h3 id="availableClassrooms">--</h3>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">▤</div>
+                    <p>Pending Hall Bookings</p>
+                    <h3 id="pendingHallBookings">--</h3>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">↗</div>
+                    <p>Pending Gate Passes</p>
+                    <h3 id="pendingGatePasses">--</h3>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">✦</div>
+                    <p>Upcoming Events</p>
+                    <h3 id="upcomingEvents">--</h3>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">☏</div>
+                    <p>Open Complaints</p>
+                    <h3 id="openComplaints">--</h3>
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================
+             MODULES
+        ====================================== -->
+
+        <section class="dashboard-section">
+
+            <div class="section-heading">
+
+                <h2>Modules</h2>
+
+                <span>Quick access</span>
+
+            </div>
+
+
+            <div class="modules-grid">
+
+
+                <a href="classrooms.html"
+                   class="module-card"
+                   data-roles="super_admin,campus_admin,hod,staff,student">
+
+                    <div class="module-icon">▣</div>
+
+                    <h3>Classrooms</h3>
+
+                    <p>
+                        View classroom details, facilities and availability.
+                    </p>
+
+                    <span>Explore →</span>
+
+                </a>
+
+
+
+                <a href="latecomers.html"
+                   class="module-card"
+                   data-roles="super_admin,campus_admin,hod,staff">
+
+                    <div class="module-icon">◷</div>
+
+                    <h3>Latecomer Management</h3>
+
+                    <p>
+                        Monitor and manage student late arrival records.
+                    </p>
+
+                    <span>Explore →</span>
+
+                </a>
+
+
+
+                <a href="hall_bookings.html"
+                   class="module-card"
+                   data-roles="super_admin,campus_admin,hod,staff,event_coordinator">
+
+                    <div class="module-icon">▤</div>
+
+                    <h3>Hall Booking</h3>
+
+                    <p>
+                        Request and manage campus hall reservations.
+                    </p>
+
+                    <span>Explore →</span>
+
+                </a>
+
+
+
+                <a href="gate_passes.html"
+                   class="module-card"
+                   data-roles="super_admin,campus_admin,hod,staff,student,security">
+
+                    <div class="module-icon">↗</div>
+
+                    <h3>Gate Pass</h3>
+
+                    <p>
+                        Apply for gate passes or verify student passes.
+                    </p>
+
+                    <span>Explore →</span>
+
+                </a>
+
+
+
+                <a href="events.html"
+                   class="module-card"
+                   data-roles="super_admin,campus_admin,hod,staff,student,event_coordinator">
+
+                    <div class="module-icon">✦</div>
+
+                    <h3>College Events</h3>
+
+                    <p>
+                        Discover campus events and manage registrations.
+                    </p>
+
+                    <span>Explore →</span>
+
+                </a>
+
+
+
+                <a href="complaints.html"
+                   class="module-card"
+                   data-roles="super_admin,campus_admin,hod,staff,student,maintenance">
+
+                    <div class="module-icon">☏</div>
+
+                    <h3>Complaints</h3>
+
+                    <p>
+                        Submit complaints and track their progress.
+                    </p>
+
+                    <span>Explore →</span>
+
+                </a>
+
+
+
+                <!-- <a href="notifications.html"
+                   class="module-card"
+                   data-roles="super_admin,campus_admin,hod,staff,student,security,maintenance,event_coordinator">
+
+                    <div class="module-icon">♢</div>
+
+                    <h3>Notifications</h3>
+
+                    <p>
+                        View important campus updates and notifications.
+                    </p>
+
+                    <span>Explore →</span>
+
+                </a> -->
+
+
+
+                <a href="chatbot.html"
+                   class="module-card"
+                   data-roles="super_admin,campus_admin,hod,staff,student,security,maintenance,event_coordinator">
+
+                    <div class="module-icon">✧</div>
+
+                    <h3>AI Assistant</h3>
+
+                    <p>
+                        Get assistance with campus-related questions.
+                    </p>
+
+                    <span>Explore →</span>
+
+                </a>
+
+
+            </div>
+
+        </section>
+
+
+
+        <!-- FOOTER -->
+
+        <footer class="dashboard-footer">
+            Smart Campus Management System © 2026
+        </footer>
+
+
+    </main>
+
+</div>
+
+
+
+<!-- =====================================
+     MY PROFILE MODAL
+===================================== -->
+
+<div class="profile-modal"
+     id="profileModal"
+     role="dialog"
+     aria-modal="true"
+     aria-labelledby="profileModalTitle">
+
+    <div class="profile-modal-content">
+
+        <div class="profile-modal-header">
+
+            <div>
+
+                <h2 id="profileModalTitle">
+                    My Profile
+                </h2>
+
+                <p>
+                    View and update your information.
+                </p>
+
+            </div>
+
+
+            <button type="button"
+                    class="profile-close"
+                    id="closeProfileButton"
+                    aria-label="Close profile">
+
+                &times;
+
+            </button>
+
+        </div>
+
+
+
+        <form id="profileForm">
+
+            <div class="profile-form-grid">
+
+
+                <h3 class="profile-section-title">
+                    Personal Information
+                </h3>
+
+
+                <div class="profile-form-group">
+
+                    <label for="profileName">
+                        Full Name
+                    </label>
+
+                    <input type="text"
+                           id="profileName"
+                           name="name"
+                           required>
+
+                </div>
+
+
+                <div class="profile-form-group">
+
+                    <label for="profileEmail">
+                        Email Address
+                    </label>
+
+                    <input type="email"
+                           id="profileEmail"
+                           name="email"
+                           required>
+
+                </div>
+
+
+
+                <h3 class="profile-section-title">
+                    Academic Information
+                </h3>
+
+
+                <div class="profile-form-group">
+
+                    <label for="profileStudentId">
+                        Student ID
+                    </label>
+
+                    <input type="text"
+                           id="profileStudentId"
+                           disabled>
+
+                </div>
+
+
+                <div class="profile-form-group">
+
+                    <label for="profileDepartment">
+                        Department
+                    </label>
+
+                    <input type="text"
+                           id="profileDepartment"
+                           disabled>
+
+                </div>
+
+
+                <div class="profile-form-group">
+
+                    <label for="profileSpecialization">
+                        Specialization
+                    </label>
+
+                    <input type="text"
+                           id="profileSpecialization"
+                           disabled>
+
+                </div>
+
+
+                <div class="profile-form-group">
+
+                    <label for="profileYear">
+                        Academic Year
+                    </label>
+
+                    <input type="text"
+                           id="profileYear"
+                           disabled>
+
+                </div>
+
+
+
+                <h3 class="profile-section-title">
+                    Employment Information
+                </h3>
+
+
+                <div class="profile-form-group">
+
+                    <label for="profileEmployeeId">
+                        Employee ID
+                    </label>
+
+                    <input type="text"
+                           id="profileEmployeeId"
+                           disabled>
+
+                </div>
+
+
+                <div class="profile-form-group">
+
+                    <label for="profileDesignation">
+                        Designation
+                    </label>
+
+                    <input type="text"
+                           id="profileDesignation"
+                           disabled>
+
+                </div>
+
+
+                <div class="profile-form-group">
+
+                    <label for="profileShift">
+                        Shift
+                    </label>
+
+                    <input type="text"
+                           id="profileShift"
+                           disabled>
+
+                </div>
+
+
+
+                <h3 class="profile-section-title">
+                    Account Information
+                </h3>
+
+
+                <div class="profile-form-group">
+
+                    <label for="profileRole">
+                        Account Role
+                    </label>
+
+                    <input type="text"
+                           id="profileRole"
+                           disabled>
+
+                </div>
+
+
+                <div class="profile-form-group">
+
+                    <label for="profileStatus">
+                        Account Status
+                    </label>
+
+                    <input type="text"
+                           id="profileStatus"
+                           disabled>
+
+                </div>
+
+
+            </div>
+
+
+
+            <div class="profile-actions">
+
+                <button type="submit"
+                        id="saveProfileButton">
+                    Save Changes
+                </button>
+
+                <button type="button"
+                        id="cancelProfileButton">
+                    Cancel
+                </button>
+
+            </div>
+
+
+            <p id="profileMessage"></p>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+
+<!-- =====================================
+     DASHBOARD JAVASCRIPT
+===================================== -->
+
+<script src="js/config.js"></script>
+<script src="js/app.js"></script>
+<script src="js/profile.js"></script>
+
+
+<!-- =====================================
+     NOTIFICATION POPUP INTERACTION
+     API integration will be connected
+     using your existing notification routes.
+===================================== -->
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const notificationBell =
+        document.getElementById("notificationBell");
+
+    const notificationPopup =
+        document.getElementById("notificationPopup");
+
+    const closeNotificationPopup =
+        document.getElementById("closeNotificationPopup");
+
+    if (!notificationBell || !notificationPopup) {
+        return;
+    }
+
+    notificationBell.addEventListener("click", function (event) {
+
+        event.stopPropagation();
+
+        const isOpen =
+            notificationPopup.classList.toggle("show");
+
+        notificationBell.setAttribute(
+            "aria-expanded",
+            isOpen ? "true" : "false"
+        );
+
+    });
+
+    if (closeNotificationPopup) {
+
+        closeNotificationPopup.addEventListener("click", function () {
+
+            notificationPopup.classList.remove("show");
+
+            notificationBell.setAttribute(
+                "aria-expanded",
+                "false"
+            );
+
+        });
+
+    }
+
+    document.addEventListener("click", function (event) {
+
+        if (!event.target.closest(".notification-wrapper")) {
+
+            notificationPopup.classList.remove("show");
+
+            notificationBell.setAttribute(
+                "aria-expanded",
+                "false"
+            );
+
+        }
+
+    });
+
+});
+
+</script>
+
+
+</body>
+</html>

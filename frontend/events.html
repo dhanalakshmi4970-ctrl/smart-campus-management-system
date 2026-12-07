@@ -1,0 +1,607 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Campus | Events</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .events-container {
+            padding: 25px;
+        }
+
+        .events-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .events-header h1 {
+            margin: 0;
+        }
+
+        .event-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .event-stat-card {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            padding: 20px;
+        }
+
+        .event-stat-card h3 {
+            color: #94a3b8;
+            font-size: 14px;
+            margin: 0 0 10px;
+        }
+
+        .event-stat-card p {
+            color: #10b981;
+            font-size: 27px;
+            font-weight: bold;
+            margin: 0;
+        }
+
+        .event-section {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            padding: 22px;
+            margin-bottom: 25px;
+        }
+
+        .event-section h2 {
+            margin-top: 0;
+            margin-bottom: 18px;
+        }
+
+        .event-form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+        }
+
+        .event-field {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .event-field label {
+            color: #cbd5e1;
+            font-size: 14px;
+        }
+
+        .event-field input,
+        .event-field textarea,
+        .event-field select {
+            width: 100%;
+            padding: 11px;
+            border-radius: 7px;
+            border: 1px solid #475569;
+            background: #0f172a;
+            color: #f8fafc;
+            box-sizing: border-box;
+        }
+
+        .event-field textarea {
+            min-height: 90px;
+            resize: vertical;
+        }
+
+        .event-full-width {
+            grid-column: 1 / -1;
+        }
+
+        .event-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 18px;
+        }
+
+        .event-btn {
+            padding: 10px 16px;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .event-btn-primary {
+            background: #10b981;
+            color: #06281f;
+        }
+
+        .event-btn-secondary {
+            background: #475569;
+            color: white;
+        }
+
+        .event-btn-danger {
+            background: #dc2626;
+            color: white;
+        }
+
+        .event-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .event-message {
+            display: none;
+            padding: 12px;
+            margin-bottom: 18px;
+            border-radius: 7px;
+        }
+
+        .event-message.success {
+            display: block;
+            background: #064e3b;
+            color: #a7f3d0;
+        }
+
+        .event-message.error {
+            display: block;
+            background: #7f1d1d;
+            color: #fecaca;
+        }
+
+        .event-toolbar {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 18px;
+        }
+
+        .event-toolbar input,
+        .event-toolbar select {
+            padding: 10px;
+            background: #0f172a;
+            color: white;
+            border: 1px solid #475569;
+            border-radius: 7px;
+        }
+
+        .event-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 18px;
+        }
+
+        .event-card {
+            background: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 10px;
+            padding: 18px;
+        }
+
+        .event-card h3 {
+            margin: 0 0 10px;
+            color: #f8fafc;
+        }
+
+        .event-card p {
+            color: #cbd5e1;
+            font-size: 14px;
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+        }
+
+        .event-category {
+            display: inline-block;
+            background: #064e3b;
+            color: #a7f3d0;
+            padding: 5px 9px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-bottom: 12px;
+        }
+
+        .event-card-actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+
+        .event-table-wrapper {
+            overflow-x: auto;
+        }
+
+        .event-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 650px;
+        }
+
+        .event-table th,
+        .event-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #334155;
+            color: #cbd5e1;
+        }
+
+        .event-table th {
+            color: #10b981;
+        }
+
+        .event-empty {
+            color: #94a3b8;
+            text-align: center;
+            padding: 25px;
+        }
+
+        .event-hidden {
+            display: none !important;
+        }
+
+        @media (max-width: 600px) {
+            .events-container {
+                padding: 12px;
+            }
+
+            .event-section {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+    <div class="sidebar-brand">
+        <h2>CollegeHub</h2>
+    </div>
+
+    <p class="nav-heading">MAIN MENU</p>
+
+    <nav class="sidebar-nav">
+
+        <a href="users.html" class="nav-link"
+   data-roles="super_admin,campus_admin">
+    ♙ User Management
+</a>
+
+        <a href="dashboard.html" class="nav-link"
+           data-roles="super_admin,campus_admin,hod,staff,student,security,maintenance,event_coordinator">
+            ▦ Dashboard
+        </a>
+
+        <a href="classrooms.html" class="nav-link"
+           data-roles="super_admin,campus_admin,hod,staff,student">
+            ▣ Classrooms
+        </a>
+
+        <a href="latecomers.html" class="nav-link"
+           data-roles="super_admin,campus_admin,hod,staff">
+            ◷ Latecomers
+        </a>
+
+        <a href="gate_passes.html" class="nav-link"
+           data-roles="super_admin,campus_admin,hod,staff,student,security">
+            ↗ Gate Pass
+        </a>
+
+        <a href="events.html" class="nav-link active"
+           data-roles="super_admin,campus_admin,hod,staff,student,event_coordinator">
+            ✦ College Events
+        </a>
+
+        <a href="hall_bookings.html" class="nav-link"
+           data-roles="super_admin,campus_admin,hod,staff,event_coordinator">
+            ▤ Hall Booking
+        </a>
+
+        <a href="complaints.html" class="nav-link"
+           data-roles="super_admin,campus_admin,hod,staff,student,maintenance">
+            ☏ Complaints
+        </a>
+
+        <a href="chatbot.html" class="nav-link"
+           data-roles="super_admin,campus_admin,hod,staff,student,security,maintenance,event_coordinator">
+            ✧ AI Assistant
+        </a>
+
+        <!-- <a href="notifications.html" class="nav-link"
+           data-roles="super_admin,campus_admin,hod,staff,student,security,maintenance,event_coordinator">
+            ♢ Notifications
+        </a> -->
+
+    </nav>
+
+    <div class="sidebar-bottom">
+        <button id="logoutButton" class="logout-button">
+            ↪ Logout
+        </button>
+    </div>
+
+</aside>
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- <header class="topbar">
+            <div>
+                <h2>Campus Events</h2>
+                <p>Manage and participate in campus events</p>
+            </div>
+
+            <div class="user-info">
+                <span id="userName">Loading...</span>
+                <span id="userRole"></span>
+                <button id="logoutBtn">Logout</button>
+            </div>
+        </header> -->
+
+        <div class="events-container">
+
+            <div id="eventMessage" class="event-message"></div>
+
+            <!-- PAGE HEADER -->
+            <div class="events-header">
+                <div>
+                    <h1>Events Management</h1>
+                    <br>
+                    <p>Explore upcoming campus events and registrations.</p>
+                </div>
+
+                <button
+                    id="refreshEventsBtn"
+                    class="event-btn event-btn-secondary">
+                    Refresh Events
+                </button>
+            </div>
+
+            <!-- STATISTICS -->
+            <section class="event-stats" data-roles="super_admin,campus_admin,hod,staff">
+
+                <div class="event-stat-card" 
+                data-roles="super_admin,campus_admin,hod,staff">
+                    <h3>Total Events</h3>
+                    <p id="totalEvents">0</p>
+                </div>
+
+                <div class="event-stat-card"
+                data-roles="super_admin,campus_admin,hod,staff">
+                    <h3>Upcoming Events</h3>
+                    <p id="upcomingEvents">0</p>
+                </div>
+
+                <div class="event-stat-card"
+                data-roles="super_admin,campus_admin,hod,staff">
+                    <h3>Total Registrations</h3>
+                    <p id="totalRegistrations">0</p>
+                </div>
+
+                <div class="event-stat-card"
+                data-roles="super_admin,campus_admin,hod,staff">
+                    <h3>Available Seats</h3>
+                    <p id="availableSeats">0</p>
+                </div>
+
+            </section>
+
+            <!-- CREATE / EDIT EVENT -->
+            <section id="eventFormSection" class="event-section event-hidden">
+
+                <h2 id="eventFormTitle">Create New Event</h2>
+
+                <form id="eventForm">
+
+                    <input type="hidden" id="eventId">
+
+                    <div class="event-form-grid">
+
+                        <div class="event-field">
+                            <label for="eventTitle">Event Title *</label>
+                            <input
+                                type="text"
+                                id="eventTitle"
+                                required
+                                placeholder="Enter event title">
+                        </div>
+
+                        <div class="event-field">
+                            <label for="eventCategory">Category</label>
+                            <select id="eventCategory">
+                                <option value="">Select Category</option>
+                                <option value="Technical">Technical</option>
+                                <option value="Cultural">Cultural</option>
+                                <option value="Sports">Sports</option>
+                                <option value="Workshop">Workshop</option>
+                                <option value="Seminar">Seminar</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="event-field">
+                            <label for="eventDate">Event Date *</label>
+                            <input type="date" id="eventDate" required>
+                        </div>
+
+                        <div class="event-field">
+                            <label for="eventTime">Start Time</label>
+                            <input type="time" id="eventTime">
+                        </div>
+
+                        <div class="event-field">
+                            <label for="eventVenue">Venue</label>
+                            <input
+                                type="text"
+                                id="eventVenue"
+                                placeholder="Enter venue">
+                        </div>
+
+                        <div class="event-field">
+                            <label for="eventCapacity">Capacity</label>
+                            <input
+                                type="number"
+                                id="eventCapacity"
+                                min="1"
+                                value="100">
+                        </div>
+
+                        <div class="event-field event-full-width">
+                            <label for="eventDescription">Description</label>
+                            <textarea
+                                id="eventDescription"
+                                placeholder="Enter event description"></textarea>
+                        </div>
+
+                    </div>
+
+                    <div class="event-actions">
+                        <button
+                            type="submit"
+                            id="saveEventBtn"
+                            class="event-btn event-btn-primary">
+                            Create Event
+                        </button>
+
+                        <button
+                            type="button"
+                            id="cancelEventEditBtn"
+                            class="event-btn event-btn-secondary">
+                            Clear / Cancel
+                        </button>
+                    </div>
+
+                </form>
+            </section>
+
+            <!-- ALL EVENTS -->
+            <section class="event-section">
+
+                <h2>All Campus Events</h2>
+
+                <div class="event-toolbar">
+
+                    <input
+                        type="text"
+                        id="eventSearch"
+                        placeholder="Search events...">
+
+                    <select id="eventCategoryFilter">
+                        <option value="">All Categories</option>
+                        <option value="Technical">Technical</option>
+                        <option value="Cultural">Cultural</option>
+                        <option value="Sports">Sports</option>
+                        <option value="Workshop">Workshop</option>
+                        <option value="Seminar">Seminar</option>
+                        <option value="Other">Other</option>
+                    </select>
+
+                    <select id="eventStatusFilter">
+                        <option value="all">All Events</option>
+                        <option value="upcoming">Upcoming</option>
+                        <option value="past">Past</option>
+                    </select>
+
+                </div>
+
+                <div id="eventsList" class="event-grid">
+                    <p class="event-empty">Loading events...</p>
+                </div>
+
+            </section>
+
+            <!-- MY REGISTRATIONS -->
+            <section id="myRegistrationsSection" class="event-section event-hidden">
+
+                <h2>My Event Registrations</h2>
+
+                <div class="event-table-wrapper">
+                    <table class="event-table">
+                        <thead>
+                            <tr>
+                                <th>Event</th>
+                                <th>Date</th>
+                                <th>Venue</th>
+                                <th>Registration Date</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="myRegistrationsBody">
+                            <tr>
+                                <td colspan="4" class="event-empty">
+                                    No registrations found.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </section>
+
+            <!-- EVENT REGISTRATIONS FOR STAFF -->
+            <section id="eventRegistrationsSection" class="event-section event-hidden">
+
+                <h2>Event Registrations</h2>
+
+                <div class="event-toolbar">
+                    <input
+                        type="number"
+                        id="registrationEventId"
+                        min="1"
+                        placeholder="Enter Event ID">
+
+                    <button
+                        type="button"
+                        id="viewRegistrationsBtn"
+                        class="event-btn event-btn-primary">
+                        View Registrations
+                    </button>
+                </div>
+
+                <div class="event-table-wrapper">
+                    <table class="event-table">
+                        <thead>
+                            <tr>
+                                <th>Registration ID</th>
+                                <th>Event ID</th>
+                                <th>Student ID</th>
+                                <th>Registered At</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="eventRegistrationsBody">
+                            <tr>
+                                <td colspan="4" class="event-empty">
+                                    Select an event to view registrations.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/app.js"></script>
+<script src="js/events.js"></script>
+
+</body>
+</html>

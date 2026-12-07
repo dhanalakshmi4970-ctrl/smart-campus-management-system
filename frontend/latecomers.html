@@ -1,0 +1,550 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Campus | Latecomer Management</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        /* LATECOMER PAGE THEME */
+
+        .latecomer-content {
+            padding: 25px;
+        }
+
+        .latecomer-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        /* KPI CARDS */
+
+        .latecomer-stat-card {
+            background: #334155;
+            border: 1px solid #475569;
+            border-radius: 12px;
+            padding: 25px;
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .latecomer-stat-card h3 {
+            color: #cbd5e1;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .latecomer-stat-card h2 {
+            color: #ffffff;
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        .latecomer-stat-card p {
+            color: #cbd5e1;
+            font-size: 13px;
+        }
+
+        /* COMMON CONTENT CARDS */
+
+        .latecomer-card {
+            background: #334155;
+            border: 1px solid #475569;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .latecomer-card h2 {
+            color: #ffffff;
+            font-size: 19px;
+            margin-bottom: 8px;
+        }
+
+        .latecomer-description {
+            color: #cbd5e1;
+            font-size: 13px;
+            line-height: 1.6;
+            margin-bottom: 22px;
+        }
+
+        /* ADD RECORD FORM */
+
+        .latecomer-form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .latecomer-form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .latecomer-form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .latecomer-form-group label {
+            color: #f1f5f9;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .latecomer-form-group input,
+        .latecomer-form-group textarea,
+        .latecomer-search {
+            width: 100%;
+            padding: 12px 14px;
+            background: #f8fafc;
+            color: #334155;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            font-size: 14px;
+            outline: none;
+            box-sizing: border-box;
+        }
+
+        .latecomer-form-group input:focus,
+        .latecomer-form-group textarea:focus,
+        .latecomer-search:focus {
+            border-color: #94a3b8;
+            box-shadow: 0 0 0 3px rgba(203,213,225,0.2);
+        }
+
+        .latecomer-form-group textarea {
+            resize: vertical;
+        }
+
+        .latecomer-submit-button {
+            margin-top: 22px;
+            padding: 13px 22px;
+            background: #f1f5f9;
+            color: #334155;
+            border: none;
+            border-radius: 7px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .latecomer-submit-button:hover {
+            background: #cbd5e1;
+            transform: translateY(-2px);
+        }
+
+        /* RECORD TABLE */
+
+        .latecomer-table-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .latecomer-search {
+            max-width: 350px;
+        }
+
+        .latecomer-table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            border-radius: 8px;
+        }
+
+        .latecomer-table {
+            width: 100%;
+            min-width: 850px;
+            border-collapse: collapse;
+            text-align: left;
+            background: #f8fafc;
+            color: #334155;
+        }
+
+        .latecomer-table th {
+            background: #475569;
+            color: #ffffff;
+            padding: 15px 12px;
+            font-size: 13px;
+            font-weight: 600;
+            white-space: nowrap;
+            border-bottom: 2px solid #64748b;
+        }
+
+        .latecomer-table td {
+            padding: 14px 12px;
+            color: #334155;
+            font-size: 13px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .latecomer-table tbody tr:nth-child(even) {
+            background: #e2e8f0;
+        }
+
+        .latecomer-table tbody tr:hover {
+            background: #cbd5e1;
+        }
+
+        .latecomer-table tbody td[colspan] {
+            text-align: center;
+            padding: 25px;
+            color: #475569;
+        }
+
+        /* MESSAGE */
+
+        #latecomerMessage {
+            margin-bottom: 18px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 768px) {
+            .latecomer-content {
+                padding: 15px;
+            }
+
+            .latecomer-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .latecomer-form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .latecomer-form-group.full-width {
+                grid-column: auto;
+            }
+
+            .latecomer-card {
+                padding: 18px;
+            }
+
+            .latecomer-search {
+                max-width: 100%;
+            }
+        }
+    </style>
+
+</head>
+
+<body class="dashboard-body">
+
+    <div class="dashboard-layout">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+    <div class="sidebar-brand">
+        <h2>CollegeHub</h2>
+    </div>
+
+    <p class="nav-heading">MAIN MENU</p>
+
+    <nav class="sidebar-nav">
+
+        <a href="users.html" class="nav-link"
+   data-roles="super_admin,campus_admin">
+    ♙ User Management
+</a>
+
+        <a href="dashboard.html" class="nav-link"
+           data-roles="super_admin,campus_admin,hod,staff,student,security,maintenance,event_coordinator">
+            ▦ Dashboard
+        </a>
+
+        <a href="classrooms.html" class="nav-link"
+           data-roles="super_admin,campus_admin,hod,staff,student">
+            ▣ Classrooms
+        </a>
+
+        <a href="latecomers.html" class="nav-link active"
+           data-roles="super_admin,campus_admin,hod,staff,student">
+            ◷ Latecomers
+        </a>
+
+        <a href="gate_passes.html" class="nav-link"
+           data-roles="super_admin,campus_admin,hod,staff,student,security">
+            ↗ Gate Pass
+        </a>
+
+        <a href="events.html" class="nav-link"
+           data-roles="super_admin,campus_admin,hod,staff,student,event_coordinator">
+            ✦ College Events
+        </a>
+
+        <a href="hall_bookings.html" class="nav-link"
+           data-roles="super_admin,campus_admin,hod,staff,event_coordinator">
+            ▤ Hall Booking
+        </a>
+
+        <a href="complaints.html" class="nav-link"
+           data-roles="super_admin,campus_admin,hod,staff,student,maintenance">
+            ☏ Complaints
+        </a>
+
+        <a href="chatbot.html" class="nav-link"
+           data-roles="super_admin,campus_admin,hod,staff,student,security,maintenance,event_coordinator">
+            ✧ AI Assistant
+        </a>
+
+        <!-- <a href="notifications.html" class="nav-link"
+           data-roles="super_admin,campus_admin,hod,staff,student,security,maintenance,event_coordinator">
+            ♢ Notifications
+        </a> -->
+
+    </nav>
+
+    <div class="sidebar-bottom">
+        <button id="logoutButton" class="logout-button">
+            ↪ Logout
+        </button>
+    </div>
+
+</aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="dashboard-main">
+
+            <!-- HEADER -->
+            <header class="dashboard-header">
+
+                <div>
+                    <h1>Latecomer Management</h1>
+                    <p>Monitor and manage student late arrivals.</p>
+                </div>
+
+                <div class="profile-area">
+
+                    <div class="profile-avatar">U</div>
+
+                    <div>
+                        <strong id="userName">User</strong>
+                        <p id="userRole">Campus Member</p>
+                    </div>
+
+                </div>
+
+            </header>
+
+            <!-- LATECOMER SECTION -->
+            <section class="dashboard-section latecomer-content">
+
+                <div class="section-heading">
+
+                    <div>
+                        <h2>Latecomer Overview</h2>
+                        <p style="color:#94a3b8; font-size:13px; margin-top:6px;">
+                            Attendance monitoring and late arrival records
+                        </p>
+                    </div>
+
+                    <span id="latecomerCount">Loading...</span>
+
+                </div>
+
+                <div id="latecomerMessage"></div>
+
+                <!-- KPI CARDS -->
+                <div class="latecomer-stats">
+
+                    <div class="latecomer-stat-card">
+
+                        <h3>Total Records</h3>
+
+                        <h2 id="totalLatecomers">0</h2>
+
+                        <p>Recorded late arrivals</p>
+
+                    </div>
+
+                    <div class="latecomer-stat-card">
+
+                        <h3>Today's Latecomers</h3>
+
+                        <h2 id="todayLatecomers">0</h2>
+
+                        <p>Late arrivals recorded today</p>
+
+                    </div>
+
+                </div>
+
+                <!-- ADD LATECOMER FORM -->
+                <div class="latecomer-card">
+
+                    <h2>Record Late Arrival</h2>
+
+                    <p class="latecomer-description">
+                        Enter the student details to record a late arrival.
+                    </p>
+
+                    <form id="latecomerForm">
+
+                        <div class="latecomer-form-grid">
+
+                            <div class="latecomer-form-group">
+
+                                <label for="studentId">Student ID</label>
+
+                                <input
+                                    type="number"
+                                    id="studentId"
+                                    placeholder="Enter student ID"
+                                    min="1"
+                                    required
+                                >
+
+                            </div>
+
+                            <div class="latecomer-form-group">
+
+                                <label for="latecomerDate">Date</label>
+
+                                <input
+                                    type="date"
+                                    id="latecomerDate"
+                                    required
+                                >
+
+                            </div>
+
+                            <div class="latecomer-form-group">
+
+                                <label for="arrivalTime">Arrival Time</label>
+
+                                <input
+                                    type="time"
+                                    id="arrivalTime"
+                                    required
+                                >
+
+                            </div>
+
+                            <div class="latecomer-form-group">
+
+                                <label for="minutesLate">Minutes Late</label>
+
+                                <input
+                                    type="number"
+                                    id="minutesLate"
+                                    placeholder="Example: 15"
+                                    min="0"
+                                    required
+                                >
+
+                            </div>
+
+                            <div class="latecomer-form-group full-width">
+
+                                <label for="latecomerReason">Reason</label>
+
+                                <textarea
+                                    id="latecomerReason"
+                                    placeholder="Enter reason for late arrival"
+                                    rows="3"
+                                ></textarea>
+
+                            </div>
+
+                        </div>
+
+                        <button
+                            type="submit"
+                            class="latecomer-submit-button"
+                        >
+                            + Record Late Arrival
+                        </button>
+
+                    </form>
+
+                </div>
+
+                <!-- LATECOMER RECORDS TABLE -->
+                <div class="latecomer-card">
+
+                    <div class="latecomer-table-header">
+
+                        <div>
+                            <h2>Latecomer Records</h2>
+
+                            <p class="latecomer-description">
+                                View and search recorded late arrivals.
+                            </p>
+                        </div>
+
+                        <input
+                            type="text"
+                            id="latecomerSearch"
+                            class="latecomer-search"
+                            placeholder="Search by student name or ID..."
+                        >
+
+                    </div>
+
+                    <div class="latecomer-table-wrapper">
+
+                        <table class="latecomer-table">
+
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Student Name</th>
+                                    <th>Student ID</th>
+                                    <th>Date</th>
+                                    <th>Arrival Time</th>
+                                    <th>Minutes Late</th>
+                                    <th>Reason</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="latecomerTableBody">
+
+                                <tr>
+                                    <td colspan="8">
+                                        Loading latecomer records...
+                                    </td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- FOOTER -->
+            <footer class="dashboard-footer">
+                Smart Campus Management System © 2026
+            </footer>
+
+        </main>
+
+    </div>
+
+    <!-- JAVASCRIPT FILES -->
+    <script src="js/config.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/latecomers.js"></script>
+
+</body>
+
+</html>

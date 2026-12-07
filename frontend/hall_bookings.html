@@ -1,0 +1,422 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hall Bookings | Smart Campus</title>
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .booking-container {
+            padding: 25px;
+        }
+
+        .booking-form,
+        .booking-section {
+            background: #1e293b;
+            padding: 22px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+        }
+
+        .booking-form h2,
+        .booking-section h2 {
+            margin-bottom: 18px;
+        }
+
+        .booking-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .booking-field {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .booking-field label {
+            color: #e2e8f0;
+        }
+
+        .booking-field input,
+        .booking-field select,
+        .booking-field textarea {
+            padding: 11px;
+            border: 1px solid #475569;
+            border-radius: 7px;
+            background: #0f172a;
+            color: white;
+            width: 100%;
+        }
+
+        .booking-field textarea {
+            min-height: 80px;
+            resize: vertical;
+        }
+
+        .booking-full {
+            grid-column: 1 / -1;
+        }
+
+        .booking-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 18px;
+        }
+
+        .booking-actions button,
+        .booking-table button {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            color: white;
+            background: #10b981;
+        }
+
+        .booking-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 1050px;
+        }
+
+        .booking-table th,
+        .booking-table td {
+            padding: 12px;
+            border-bottom: 1px solid #334155;
+            text-align: left;
+        }
+
+        .booking-table th {
+            color: #10b981;
+        }
+
+        .booking-table button {
+            margin: 3px;
+        }
+
+        .booking-table .reject-btn {
+            background: #dc2626;
+        }
+
+        .booking-table .cancel-btn {
+            background: #d97706;
+        }
+
+        .booking-table .approve-btn {
+            background: #059669;
+        }
+
+        .booking-table-wrapper {
+            overflow-x: auto;
+        }
+
+        #bookingMessage,
+        #availabilityMessage {
+            margin-top: 15px;
+            padding: 10px;
+            border-radius: 6px;
+            display: none;
+        }
+
+        .success {
+            background: #064e3b;
+            color: #a7f3d0;
+        }
+
+        .error {
+            background: #7f1d1d;
+            color: #fecaca;
+        }
+
+        .booking-stats {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .booking-stat {
+            background: #1e293b;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .booking-stat h3 {
+            color: #94a3b8;
+            font-size: 14px;
+        }
+
+        .booking-stat p {
+            font-size: 26px;
+            font-weight: bold;
+            margin-top: 8px;
+        }
+
+        @media (max-width: 700px) {
+            .booking-grid,
+            .booking-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .booking-container {
+                padding: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+    <div class="sidebar-brand">
+        <h2>CollegeHub</h2>
+    </div>
+
+    <p class="nav-heading">MAIN MENU</p>
+
+    <nav class="sidebar-nav">
+
+        <a href="users.html" class="nav-link"
+   data-roles="super_admin,campus_admin">
+    ♙ User Management
+</a>
+
+        <a href="dashboard.html" class="nav-link"
+           data-roles="super_admin,campus_admin,hod,staff,student,security,maintenance,event_coordinator">
+            ▦ Dashboard
+        </a>
+
+        <a href="classrooms.html" class="nav-link"
+           data-roles="super_admin,campus_admin,hod,staff,student">
+            ▣ Classrooms
+        </a>
+
+        <a href="latecomers.html" class="nav-link"
+           data-roles="super_admin,campus_admin,hod,staff">
+            ◷ Latecomers
+        </a>
+
+
+        <a href="gate_passes.html" class="nav-link"
+           data-roles="super_admin,campus_admin,hod,staff,student,security">
+            ↗ Gate Pass
+        </a>
+
+        <a href="events.html" class="nav-link"
+           data-roles="super_admin,campus_admin,hod,staff,student,event_coordinator">
+            ✦ College Events
+        </a>
+
+        <a href="hall_bookings.html" class="nav-link active"
+           data-roles="super_admin,campus_admin,hod,staff,event_coordinator">
+            ▤ Hall Booking
+        </a>
+
+        <a href="complaints.html" class="nav-link"
+           data-roles="super_admin,campus_admin,hod,staff,student,maintenance">
+            ☏ Complaints
+        </a>
+
+        <a href="chatbot.html" class="nav-link"
+           data-roles="super_admin,campus_admin,hod,staff,student,security,maintenance,event_coordinator">
+            ✧ AI Assistant
+        </a>
+
+        <!-- <a href="notifications.html" class="nav-link"
+           data-roles="super_admin,campus_admin,hod,staff,student,security,maintenance,event_coordinator">
+            ♢ Notifications
+        </a> -->
+
+    </nav>
+
+    <div class="sidebar-bottom">
+        <button id="logoutButton" class="logout-button">
+            ↪ Logout
+        </button>
+    </div>
+
+</aside>
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <h1>Hall Booking Management</h1>
+
+            <div>
+                <span id="userName">User</span>
+                <span id="userRole"></span>
+            </div>
+        </header>
+
+        <div class="booking-container">
+
+            <!-- STATISTICS -->
+            <section class="booking-stats">
+
+                <div class="booking-stat" >
+                    <h3>Total Bookings</h3>
+                    <p id="totalBookings">0</p>
+                </div>
+
+                <div class="booking-stat" >
+                    <h3>Pending Bookings</h3>
+                    <p id="pendingBookings">0</p>
+                </div>
+
+                <div class="booking-stat">
+                    <h3>Approved Bookings</h3>
+                    <p id="approvedBookings">0</p>
+                </div>
+
+            </section>
+
+            <!-- ADD BOOKING FORM -->
+            <section class="booking-form" id="bookingFormSection"
+            data-roles="super_admin,campus_admin,hod,staff">
+
+                <h2>Request a Hall Booking</h2>
+
+                <form id="bookingForm">
+
+                    <div class="booking-grid">
+
+                        <div class="booking-field">
+                            <label for="hallName">Hall Name</label>
+                            <input
+                                type="text"
+                                id="hallName"
+                                placeholder="Example: Main Auditorium"
+                                required
+                            >
+                        </div>
+
+                        <div class="booking-field">
+                            <label for="eventTitle">Event Title</label>
+                            <input
+                                type="text"
+                                id="eventTitle"
+                                placeholder="Enter event title"
+                                required
+                            >
+                        </div>
+
+                        <div class="booking-field">
+                            <label for="bookingDate">Booking Date</label>
+                            <input type="date" id="bookingDate" required>
+                        </div>
+
+                        <div class="booking-field">
+                            <label for="expectedPeople">Expected People</label>
+                            <input
+                                type="number"
+                                id="expectedPeople"
+                                min="1"
+                                placeholder="Enter number of people"
+                                required
+                            >
+                        </div>
+
+                        <div class="booking-field">
+                            <label for="startTime">Start Time</label>
+                            <input type="time" id="startTime" required>
+                        </div>
+
+                        <div class="booking-field">
+                            <label for="endTime">End Time</label>
+                            <input type="time" id="endTime" required>
+                        </div>
+
+                        <div class="booking-field booking-full">
+                            <label for="bookingPurpose">Purpose</label>
+                            <textarea
+                                id="bookingPurpose"
+                                placeholder="Explain the purpose of booking"
+                            ></textarea>
+                        </div>
+
+                    </div>
+
+                    <div class="booking-actions">
+                        <button type="button" id="checkAvailabilityBtn">
+                            Check Availability
+                        </button>
+
+                        <button type="submit">
+                            Submit Booking
+                        </button>
+                    </div>
+
+                    <div id="availabilityMessage"></div>
+                    <div id="bookingMessage"></div>
+
+                </form>
+
+            </section>
+
+            <!-- BOOKING RECORDS -->
+            <section class="booking-section">
+
+                <h2>Hall Booking Records</h2>
+
+                <div class="booking-field" style="margin-bottom: 18px;">
+                    <label for="bookingSearch">Search Bookings</label>
+                    <input
+                        type="text"
+                        id="bookingSearch"
+                        placeholder="Search by hall, event, requester or status..."
+                    >
+                </div>
+
+                <div class="booking-table-wrapper">
+
+                    <table class="booking-table">
+
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Hall Name</th>
+                                <th>Requester</th>
+                                <th>Event</th>
+                                <th>Date</th>
+                                <th>Start</th>
+                                <th>End</th>
+                                <th>People</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="bookingTableBody">
+                            <tr>
+                                <td colspan="10">Loading bookings...</td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+</div>
+
+<!-- JAVASCRIPT -->
+<script src="js/config.js"></script>
+<script src="js/app.js"></script>
+<script src="js/hall_bookings.js"></script>
+
+</body>
+</html>

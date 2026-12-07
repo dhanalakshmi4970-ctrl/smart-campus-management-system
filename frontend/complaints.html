@@ -1,0 +1,433 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Campus | Complaints</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .complaints-container {
+            padding: 25px;
+        }
+
+        .page-heading {
+            margin-bottom: 25px;
+        }
+
+        .page-heading h1 {
+            margin-bottom: 8px;
+        }
+
+        .complaint-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card, .content-card, .complaint-card {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            padding: 20px;
+        }
+
+        .stat-card h3 {
+            color: #94a3b8;
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        .stat-card p {
+            font-size: 28px;
+            font-weight: bold;
+            color: #10b981;
+        }
+
+        .content-card {
+            margin-bottom: 25px;
+        }
+
+        .content-card h2 {
+            margin-bottom: 18px;
+        }
+
+        .complaint-form {
+            display: grid;
+            gap: 15px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group label {
+            color: #cbd5e1;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select,
+        .filter-controls input,
+        .filter-controls select {
+            width: 100%;
+            padding: 12px;
+            background: #0f172a;
+            color: #f8fafc;
+            border: 1px solid #475569;
+            border-radius: 7px;
+            outline: none;
+        }
+
+        .form-group textarea {
+            min-height: 110px;
+            resize: vertical;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            border-color: #10b981;
+        }
+
+        .primary-btn {
+            background: #10b981;
+            color: #052e25;
+            border: none;
+            border-radius: 7px;
+            padding: 12px 20px;
+            font-weight: bold;
+            cursor: pointer;
+            width: fit-content;
+        }
+
+        .primary-btn:hover {
+            background: #34d399;
+        }
+
+        .filter-controls {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .complaints-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 18px;
+        }
+
+        .complaint-card h3 {
+            margin-bottom: 10px;
+            color: #f8fafc;
+        }
+
+        .complaint-card p {
+            color: #cbd5e1;
+            margin: 8px 0;
+            overflow-wrap: anywhere;
+        }
+
+        .complaint-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 12px 0;
+        }
+
+        .complaint-badge {
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            background: #334155;
+            color: #e2e8f0;
+        }
+
+        .status-open {
+            background: #78350f;
+            color: #fde68a;
+        }
+
+        .status-in_progress {
+            background: #1e40af;
+            color: #bfdbfe;
+        }
+
+        .status-resolved {
+            background: #065f46;
+            color: #a7f3d0;
+        }
+
+        .status-rejected {
+            background: #7f1d1d;
+            color: #fecaca;
+        }
+
+        .priority-high {
+            color: #fca5a5;
+        }
+
+        .priority-medium {
+            color: #fcd34d;
+        }
+
+        .priority-low {
+            color: #86efac;
+        }
+
+        .complaint-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .complaint-actions button {
+            padding: 9px 13px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .secondary-btn {
+            background: #334155;
+            color: #f8fafc;
+        }
+
+        .empty-message {
+            color: #94a3b8;
+            padding: 20px 0;
+            text-align: center;
+        }
+
+        .message {
+            margin-top: 12px;
+            padding: 12px;
+            border-radius: 7px;
+            display: none;
+        }
+
+        .message.success {
+            display: block;
+            background: #064e3b;
+            color: #a7f3d0;
+        }
+
+        .message.error {
+            display: block;
+            background: #7f1d1d;
+            color: #fecaca;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        @media (max-width: 600px) {
+            .complaints-container {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="dashboard-container">
+
+        <!-- SIDEBAR -->
+       <aside class="sidebar">
+
+    <div class="sidebar-brand">
+        <h2>CollegeHub</h2>
+    </div>
+
+    <p class="nav-heading">MAIN MENU</p>
+
+    <nav class="sidebar-nav">
+
+        <a href="users.html" class="nav-link"
+   data-roles="super_admin,campus_admin">
+    ♙ User Management
+</a>
+
+        <a href="dashboard.html" class="nav-link"
+           data-roles="super_admin,campus_admin,hod,staff,student,security,maintenance,event_coordinator">
+            ▦ Dashboard
+        </a>
+
+        <a href="classrooms.html" class="nav-link"
+           data-roles="super_admin,campus_admin,hod,staff,student">
+            ▣ Classrooms
+        </a>
+
+        <a href="latecomers.html" class="nav-link"
+           data-roles="super_admin,campus_admin,hod,staff">
+            ◷ Latecomers
+        </a>
+
+        <a href="gate_passes.html" class="nav-link"
+           data-roles="super_admin,campus_admin,hod,staff,student,security">
+            ↗ Gate Pass
+        </a>
+
+        <a href="events.html" class="nav-link"
+           data-roles="super_admin,campus_admin,hod,staff,student,event_coordinator">
+            ✦ College Events
+        </a>
+
+        <a href="hall_bookings.html" class="nav-link"
+           data-roles="super_admin,campus_admin,hod,staff,event_coordinator">
+            ▤ Hall Booking
+        </a>
+
+        <a href="complaints.html" class="nav-link active"
+           data-roles="super_admin,campus_admin,hod,staff,student,maintenance">
+            ☏ Complaints
+        </a>
+
+        <a href="chatbot.html" class="nav-link"
+           data-roles="super_admin,campus_admin,hod,staff,student,security,maintenance,event_coordinator">
+            ✧ AI Assistant
+        </a>
+
+        <!-- <a href="notifications.html" class="nav-link"
+           data-roles="super_admin,campus_admin,hod,staff,student,security,maintenance,event_coordinator">
+            ♢ Notifications
+        </a> -->
+
+    </nav>
+
+    <div class="sidebar-bottom">
+        <button id="logoutButton" class="logout-button">
+            ↪ Logout
+        </button>
+    </div>
+
+</aside>
+
+        <main class="main-content">
+
+            <div class="complaints-container">
+
+                <div class="page-heading">
+                    <h1>Complaint Management</h1>
+                    <p>Submit, track and manage campus complaints.</p>
+                </div>
+
+                <section class="complaint-stats">
+                    <div class="stat-card">
+                        <h3>Total Complaints</h3>
+                        <p id="totalComplaints">0</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3>Open</h3>
+                        <p id="openComplaints">0</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3>In Progress</h3>
+                        <p id="progressComplaints">0</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3>Resolved</h3>
+                        <p id="resolvedComplaints">0</p>
+                    </div>
+                </section>
+
+                <!-- Student Complaint Form -->
+                <section id="complaintFormSection" class="content-card hidden">
+                    <h2>Submit a Complaint</h2>
+
+                    <form id="complaintForm" class="complaint-form">
+
+                        <div class="form-group">
+                            <label for="complaintTitle">Complaint Title</label>
+                            <input
+                                type="text"
+                                id="complaintTitle"
+                                maxlength="180"
+                                placeholder="Enter complaint title"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="complaintDescription">Description</label>
+                            <textarea
+                                id="complaintDescription"
+                                placeholder="Explain your complaint clearly"
+                                required
+                            ></textarea>
+                        </div>
+
+                        <button type="submit" class="primary-btn">
+                            Submit Complaint
+                        </button>
+
+                    </form>
+
+                    <div id="formMessage" class="message"></div>
+                </section>
+
+                <!-- Complaint List -->
+                <section class="content-card">
+
+                    <h2 id="complaintListHeading">All Complaints</h2>
+
+                    <div class="filter-controls">
+
+                        <input
+                            type="text"
+                            id="searchComplaints"
+                            placeholder="Search complaints..."
+                        >
+
+                        <select id="statusFilter">
+                            <option value="">All Statuses</option>
+                            <option value="open">Open</option>
+                            <option value="in_progress">In Progress</option>
+                            <option value="resolved">Resolved</option>
+                            <option value="rejected">Rejected</option>
+                        </select>
+
+                        <select id="priorityFilter">
+                            <option value="">All Priorities</option>
+                            <option value="high">High</option>
+                            <option value="medium">Medium</option>
+                            <option value="low">Low</option>
+                        </select>
+
+                    </div>
+
+                    <div id="complaintsList" class="complaints-list">
+                        <p class="empty-message">Loading complaints...</p>
+                    </div>
+
+                </section>
+
+                <div id="pageMessage" class="message"></div>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/complaints.js"></script>
+
+</body>
+</html>

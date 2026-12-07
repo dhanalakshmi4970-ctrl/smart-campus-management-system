@@ -1,0 +1,542 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>User Management | Smart Campus</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        /* =====================================
+           USER MANAGEMENT PAGE
+        ===================================== */
+
+        .users-container {
+            padding: 25px;
+        }
+
+        .users-heading {
+            margin-bottom: 25px;
+        }
+
+        .users-heading h1 {
+            margin-bottom: 8px;
+        }
+
+        .users-heading p {
+            color: #94a3b8;
+        }
+
+        /* =====================================
+           CONTENT CARDS
+        ===================================== */
+
+        .users-section {
+            background: #1e293b;
+            padding: 22px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            border: 1px solid #334155;
+        }
+
+        .users-section h2 {
+            margin-bottom: 20px;
+            color: #f8fafc;
+        }
+
+        /* =====================================
+           FORM GRID
+        ===================================== */
+
+        .users-form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 17px;
+        }
+
+        .users-field {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .users-field label,
+        #departmentField label,
+        #employeeFields label {
+            color: #e2e8f0;
+            font-weight: 600;
+        }
+
+        .users-field input,
+        .users-field select,
+        #departmentField input,
+        #employeeFields input {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 11px;
+            border: 1px solid #475569;
+            border-radius: 7px;
+            background: #0f172a;
+            color: #f8fafc;
+            outline: none;
+        }
+
+        .users-field input:focus,
+        .users-field select:focus,
+        #departmentField input:focus,
+        #employeeFields input:focus {
+            border-color: #10b981;
+        }
+
+        .users-field select option {
+            background: #0f172a;
+            color: #f8fafc;
+        }
+
+        /* =====================================
+           DEPARTMENT AND EMPLOYEE FIELDS
+        ===================================== */
+
+        #departmentField,
+        #employeeFields {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 17px;
+            margin-top: 18px;
+        }
+
+        #departmentField > br,
+        #employeeFields > br {
+            display: none;
+        }
+
+        /* =====================================
+           BUTTONS
+        ===================================== */
+
+        .users-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 22px;
+        }
+
+        .users-actions button,
+        .load-users-btn {
+            padding: 11px 18px;
+            border: none;
+            border-radius: 7px;
+            background: #10b981;
+            color: #052e25;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .users-actions button:hover,
+        .load-users-btn:hover {
+            background: #34d399;
+        }
+
+        .load-users-btn {
+            margin-bottom: 20px;
+        }
+
+        /* =====================================
+           MESSAGE
+        ===================================== */
+
+        #message {
+            margin-top: 15px;
+            padding: 10px;
+            border-radius: 7px;
+        }
+
+        /* =====================================
+           EXISTING USERS
+        ===================================== */
+
+        #usersList {
+            width: 100%;
+            overflow-x: auto;
+            color: #cbd5e1;
+        }
+
+        #usersList table {
+            width: 100%;
+            min-width: 650px;
+            border-collapse: collapse;
+        }
+
+        #usersList th,
+        #usersList td {
+            padding: 12px;
+            border-bottom: 1px solid #334155;
+            text-align: left;
+        }
+
+        #usersList th {
+            color: #10b981;
+        }
+
+        #usersList button {
+            padding: 8px 12px;
+            margin: 3px;
+            border: none;
+            border-radius: 6px;
+            background: #10b981;
+            color: #052e25;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        #usersList button:hover {
+            opacity: 0.85;
+        }
+
+        /* =====================================
+           BACK BUTTON
+        ===================================== */
+
+        .back-dashboard {
+            display: inline-block;
+            margin-top: 5px;
+            color: #10b981;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .back-dashboard:hover {
+            text-decoration: underline;
+        }
+
+        /* =====================================
+           RESPONSIVE DESIGN
+        ===================================== */
+
+        @media (max-width: 700px) {
+
+            .users-container {
+                padding: 12px;
+            }
+
+            .users-form-grid,
+            #departmentField,
+            #employeeFields {
+                grid-template-columns: 1fr;
+            }
+
+            .users-section {
+                padding: 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="sidebar-brand">
+            <h2>CollegeHub</h2>
+        </div>
+
+        <p class="nav-heading">MAIN MENU</p>
+
+        <nav class="sidebar-nav">
+
+            <a href="users.html"
+               class="nav-link active"
+               data-roles="super_admin,campus_admin">
+                ♙ User Management
+            </a>
+
+            <a href="dashboard.html"
+               class="nav-link"
+               data-roles="super_admin,campus_admin,hod,staff,student,security,maintenance,event_coordinator">
+                ▦ Dashboard
+            </a>
+
+            <a href="classrooms.html"
+               class="nav-link"
+               data-roles="super_admin,campus_admin,hod,staff,student">
+                ▣ Classrooms
+            </a>
+
+            <a href="latecomers.html"
+               class="nav-link"
+               data-roles="super_admin,campus_admin,hod,staff">
+                ◷ Latecomers
+            </a>
+
+            <a href="gate_passes.html"
+               class="nav-link"
+               data-roles="super_admin,campus_admin,hod,staff,student,security">
+                ↗ Gate Pass
+            </a>
+
+            <a href="events.html"
+               class="nav-link"
+               data-roles="super_admin,campus_admin,hod,staff,student,event_coordinator">
+                ✦ College Events
+            </a>
+
+            <a href="hall_bookings.html"
+               class="nav-link"
+               data-roles="super_admin,campus_admin,hod,staff,event_coordinator">
+                ▤ Hall Booking
+            </a>
+
+            <a href="complaints.html"
+               class="nav-link"
+               data-roles="super_admin,campus_admin,hod,staff,student,maintenance">
+                ☏ Complaints
+            </a>
+
+            <a href="chatbot.html"
+               class="nav-link"
+               data-roles="super_admin,campus_admin,hod,staff,student,security,maintenance,event_coordinator">
+                ✧ AI Assistant
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <button id="logoutButton" class="logout-button">
+                ↪ Logout
+            </button>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+        <!-- TOP HEADER -->
+
+        <header class="topbar">
+
+            <h1>User Management</h1>
+
+            <div>
+                <span id="userName">User</span>
+                <span id="userRole"></span>
+            </div>
+
+        </header>
+
+
+        <div class="users-container">
+
+            <!-- PAGE HEADING -->
+
+            <div class="users-heading">
+
+                <h1>Manage Campus Users</h1>
+
+                <p>
+                    Create, view and manage accounts for Smart Campus.
+                </p>
+
+            </div>
+
+
+            <!-- CREATE ACCOUNT -->
+
+            <section class="users-section">
+
+                <h2>Create New Account</h2>
+
+                <form id="userForm">
+
+                    <div class="users-form-grid">
+
+                        <div class="users-field">
+                            <label for="name">Full Name</label>
+
+                            <input
+                                type="text"
+                                id="name"
+                                placeholder="Enter full name"
+                                required
+                            >
+                        </div>
+
+
+                        <div class="users-field">
+                            <label for="email">Email Address</label>
+
+                            <input
+                                type="email"
+                                id="email"
+                                placeholder="Enter email address"
+                                required
+                            >
+                        </div>
+
+
+                        <div class="users-field">
+    <label for="password">Password</label>
+
+    <input
+        type="password"
+        id="password"
+        name="password"
+        minlength="8"
+        placeholder="Enter password"
+        autocomplete="new-password"
+        required
+    >
+</div>
+
+                        <div class="users-field">
+                            <label for="role">Select Role</label>
+
+                            <select id="role" required>
+
+                                <option value="">-- Select Role --</option>
+
+                                <option value="campus_admin">Campus Admin</option>
+                                <option value="hod">HOD</option>
+                                <option value="staff">Staff</option>
+                                <option value="security">Security</option>
+                                <option value="event_coordinator">Event Coordinator</option>
+                                <option value="maintenance">Maintenance</option>
+
+                            </select>
+                        </div>
+
+                    </div>
+
+
+                    <!-- DEPARTMENT FIELD -->
+
+                    <div id="departmentField">
+
+                        <div class="users-field">
+
+                            <label for="departmentId">Department ID</label>
+
+                            <input
+                                type="number"
+                                id="departmentId"
+                                min="1"
+                                placeholder="Enter department ID"
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- EMPLOYEE FIELDS -->
+
+                    <div id="employeeFields">
+
+                        <div class="users-field">
+
+                            <label for="employeeId">Employee ID</label>
+
+                            <input
+                                type="text"
+                                id="employeeId"
+                                placeholder="Enter employee ID"
+                            >
+
+                        </div>
+
+
+                        <div class="users-field">
+
+                            <label for="designation">Designation</label>
+
+                            <input
+                                type="text"
+                                id="designation"
+                                placeholder="Enter designation"
+                            >
+
+                        </div>
+
+
+                        <div class="users-field">
+
+                            <label for="shift">Shift</label>
+
+                            <input
+                                type="text"
+                                id="shift"
+                                placeholder="Enter shift"
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="users-actions">
+
+                        <button type="submit">
+                            Create Account
+                        </button>
+
+                    </div>
+
+                </form>
+
+                <p id="message"></p>
+
+            </section>
+
+
+            <!-- EXISTING USERS -->
+
+            <section class="users-section">
+
+                <h2>Existing Users</h2>
+
+                <p style="color: #94a3b8; margin-bottom: 18px;">
+                    View and manage registered campus accounts.
+                </p>
+
+                <button
+                    type="button"
+                    id="loadUsersButton"
+                    class="load-users-btn"
+                >
+                    Load Users
+                </button>
+
+                <div id="usersList"></div>
+
+            </section>
+
+
+            <!-- <a href="dashboard.html" class="back-dashboard">
+                ← Back to Dashboard
+            </a> -->
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+
+<script src="js/config.js"></script>
+<script src="js/app.js"></script>
+<script src="js/users.js"></script>
+
+</body>
+</html>
