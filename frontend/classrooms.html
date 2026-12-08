@@ -15,75 +15,71 @@
         <!-- SIDEBAR -->
         <aside class="sidebar">
 
-    <div class="sidebar-brand">
-        <h2>CollegeHub</h2>
-    </div>
+            <div class="sidebar-brand">
+                <h2>CollegeHub</h2>
+            </div>
 
-    <p class="nav-heading">MAIN MENU</p>
+            <p class="nav-heading">MAIN MENU</p>
 
-    <nav class="sidebar-nav">
+            <nav class="sidebar-nav">
 
-        <a href="users.html" class="nav-link"
-   data-roles="super_admin,campus_admin">
-    ♙ User Management
-</a>
+                <a href="users.html" class="nav-link"
+                   data-roles="super_admin,campus_admin">
+                    ♙ User Management
+                </a>
 
-        <a href="dashboard.html" class="nav-link"
-           data-roles="super_admin,campus_admin,hod,staff,student,security,maintenance,event_coordinator">
-            ▦ Dashboard
-        </a>
+                <a href="dashboard.html" class="nav-link"
+                   data-roles="super_admin,campus_admin,hod,staff,student,security,maintenance,event_coordinator">
+                    ▦ Dashboard
+                </a>
 
-        <a href="classrooms.html" class="nav-link active"
-           data-roles="super_admin,campus_admin,hod,staff,student">
-            ▣ Classrooms
-        </a>
+                <a href="classrooms.html" class="nav-link active"
+                   data-roles="super_admin,campus_admin,hod,staff,student">
+                    ▣ Classrooms
+                </a>
 
-        <a href="latecomers.html" class="nav-link"
-           data-roles="super_admin,campus_admin,hod,staff">
-            ◷ Latecomers
-        </a>
+                <a href="latecomers.html" class="nav-link"
+                   data-roles="super_admin,campus_admin,hod,staff">
+                    ◷ Latecomers
+                </a>
 
-        <a href="gate_passes.html" class="nav-link"
-           data-roles="super_admin,campus_admin,hod,staff,student,security">
-            ↗ Gate Pass
-        </a>
+                <a href="gate_passes.html" class="nav-link"
+                   data-roles="super_admin,campus_admin,hod,staff,student,security">
+                    ↗ Gate Pass
+                </a>
 
+                <a href="events.html" class="nav-link"
+                   data-roles="super_admin,campus_admin,hod,staff,student,event_coordinator">
+                    ✦ College Events
+                </a>
 
-    <a href="events.html" class="nav-link"
-           data-roles="super_admin,campus_admin,hod,staff,student,event_coordinator">
-            ✦ College Events
-        </a>
+                <a href="hall_bookings.html" class="nav-link"
+                   data-roles="super_admin,campus_admin,hod,staff,event_coordinator">
+                    ▤ Hall Booking
+                </a>
 
-        <a href="hall_bookings.html" class="nav-link"
-           data-roles="super_admin,campus_admin,hod,staff,event_coordinator">
-            ▤ Hall Booking
-        </a>
+                <a href="complaints.html" class="nav-link"
+                   data-roles="super_admin,campus_admin,hod,staff,student,maintenance">
+                    ☏ Complaints
+                </a>
 
+                <a href="chatbot.html" class="nav-link"
+                   data-roles="super_admin,campus_admin,hod,staff,student,security,maintenance,event_coordinator">
+                    ✧ AI Assistant
+                </a>
 
-        <a href="complaints.html" class="nav-link"
-           data-roles="super_admin,campus_admin,hod,staff,student,maintenance">
-            ☏ Complaints
-        </a>
+            </nav>
 
-        <a href="chatbot.html" class="nav-link"
-           data-roles="super_admin,campus_admin,hod,staff,student,security,maintenance,event_coordinator">
-            ✧ AI Assistant
-        </a>
+            <div class="sidebar-bottom">
+                <button id="logoutButton" class="logout-button">
+                    ↪ Logout
+                </button>
+            </div>
 
-        <!-- <a href="notifications.html" class="nav-link"
-           data-roles="super_admin,campus_admin,hod,staff,student,security,maintenance,event_coordinator">
-            ♢ Notifications
-        </a> -->
+        </aside>
 
-    </nav>
-
-    <div class="sidebar-bottom">
-        <button id="logoutButton" class="logout-button">
-            ↪ Logout
-        </button>
-    </div>
-
-</aside>
+        <!-- MOBILE SIDEBAR OVERLAY -->
+        <div id="sidebarOverlay" class="sidebar-overlay"></div>
 
         <!-- MAIN CONTENT -->
         <main class="dashboard-main">
@@ -91,9 +87,22 @@
             <!-- HEADER -->
             <header class="dashboard-header">
 
-                <div>
-                    <h1>Classroom Management</h1>
-                    <p>View and manage campus classrooms.</p>
+                <div class="dashboard-heading-group">
+
+                    <button type="button"
+                            id="sidebarToggle"
+                            class="sidebar-toggle"
+                            aria-label="Toggle sidebar"
+                            aria-expanded="true"
+                            title="Toggle sidebar">
+                        ☰
+                    </button>
+
+                    <div>
+                        <h1>Classroom Management</h1>
+                        <p>View and manage campus classrooms.</p>
+                    </div>
+
                 </div>
 
                 <div class="profile-area">
@@ -109,7 +118,6 @@
 
             </header>
 
-
             <!-- CLASSROOM SECTION -->
             <section class="dashboard-section">
 
@@ -120,24 +128,19 @@
 
                 <div id="classroomMessage"></div>
 
-
-                <!-- ================================= -->
                 <!-- ADD CLASSROOM FORM -->
-                <!-- ================================= -->
-
                 <div
-    id="addClassroomSection"
-    class="stat-card"
-    style="margin-bottom: 20px;"
-    data-roles="super_admin,campus_admin,hod,staff"
->
+                    id="addClassroomSection"
+                    class="stat-card"
+                    style="margin-bottom: 20px;"
+                    data-roles="super_admin,campus_admin,hod,staff"
+                >
 
                     <h2>Add New Classroom</h2>
 
                     <form id="classroomForm" style="margin-top: 20px;">
 
                         <div style="margin-bottom: 15px;">
-
                             <label for="roomNumber">Room Number</label>
 
                             <input
@@ -147,12 +150,9 @@
                                 required
                                 style="width: 100%; padding: 12px; margin-top: 8px;"
                             >
-
                         </div>
 
-
                         <div style="margin-bottom: 15px;">
-
                             <label for="building">Building</label>
 
                             <input
@@ -161,12 +161,9 @@
                                 placeholder="Example: Main Block"
                                 style="width: 100%; padding: 12px; margin-top: 8px;"
                             >
-
                         </div>
 
-
                         <div style="margin-bottom: 15px;">
-
                             <label for="capacity">Capacity</label>
 
                             <input
@@ -177,12 +174,9 @@
                                 required
                                 style="width: 100%; padding: 12px; margin-top: 8px;"
                             >
-
                         </div>
 
-
                         <div style="margin-bottom: 15px;">
-
                             <label for="facilities">Facilities</label>
 
                             <input
@@ -191,12 +185,9 @@
                                 placeholder="Example: Projector, AC, Wi-Fi"
                                 style="width: 100%; padding: 12px; margin-top: 8px;"
                             >
-
                         </div>
 
-
                         <div style="margin-bottom: 15px;">
-
                             <label for="classroomStatus">Status</label>
 
                             <select
@@ -206,9 +197,7 @@
                                 <option value="available">Available</option>
                                 <option value="maintenance">Maintenance</option>
                             </select>
-
                         </div>
-
 
                         <button type="submit" class="logout-button">
                             + Add Classroom
@@ -218,11 +207,7 @@
 
                 </div>
 
-
-                <!-- ================================= -->
                 <!-- CLASSROOM TABLE -->
-                <!-- ================================= -->
-
                 <div class="stat-card" style="margin-bottom: 20px;">
 
                     <h2>Available Classrooms</h2>
@@ -243,11 +228,9 @@
                             </thead>
 
                             <tbody id="classroomTableBody">
-
                                 <tr>
                                     <td colspan="6">Loading classrooms...</td>
                                 </tr>
-
                             </tbody>
 
                         </table>
@@ -256,36 +239,25 @@
 
                 </div>
 
-
-                <!-- ================================= -->
                 <!-- EDIT CLASSROOM FORM -->
-                <!-- ================================= -->
-
                 <div
-    id="editClassroomContainer"
-    class="stat-card"
-    data-roles="super_admin,campus_admin,hod,staff"
-    style="display: none; margin-bottom: 20px;"
->
+                    id="editClassroomContainer"
+                    class="stat-card"
+                    data-roles="super_admin,campus_admin,hod,staff"
+                    style="display: none; margin-bottom: 20px;"
+                >
+
                     <h2>Edit Classroom</h2>
 
                     <p style="margin-top: 8px; margin-bottom: 20px;">
                         Update the classroom details below.
                     </p>
 
-
                     <form id="editClassroomForm">
 
-                        <!-- Hidden classroom ID -->
-                        <input
-                            type="hidden"
-                            id="editClassroomId"
-                        >
+                        <input type="hidden" id="editClassroomId">
 
-
-                        <!-- Room Number -->
                         <div style="margin-bottom: 15px;">
-
                             <label for="editRoomNumber">Room Number</label>
 
                             <input
@@ -294,13 +266,9 @@
                                 disabled
                                 style="width: 100%; padding: 12px; margin-top: 8px;"
                             >
-
                         </div>
 
-
-                        <!-- Building -->
                         <div style="margin-bottom: 15px;">
-
                             <label for="editBuilding">Building</label>
 
                             <input
@@ -309,13 +277,9 @@
                                 placeholder="Enter building name"
                                 style="width: 100%; padding: 12px; margin-top: 8px;"
                             >
-
                         </div>
 
-
-                        <!-- Capacity -->
                         <div style="margin-bottom: 15px;">
-
                             <label for="editCapacity">Capacity</label>
 
                             <input
@@ -325,13 +289,9 @@
                                 required
                                 style="width: 100%; padding: 12px; margin-top: 8px;"
                             >
-
                         </div>
 
-
-                        <!-- Facilities -->
                         <div style="margin-bottom: 15px;">
-
                             <label for="editFacilities">Facilities</label>
 
                             <input
@@ -340,13 +300,9 @@
                                 placeholder="Example: Projector, AC, Wi-Fi"
                                 style="width: 100%; padding: 12px; margin-top: 8px;"
                             >
-
                         </div>
 
-
-                        <!-- Status -->
                         <div style="margin-bottom: 15px;">
-
                             <label for="editClassroomStatus">Status</label>
 
                             <select
@@ -356,15 +312,9 @@
                                 <option value="available">Available</option>
                                 <option value="maintenance">Maintenance</option>
                             </select>
-
                         </div>
 
-
-                        <!-- Buttons -->
-                        <button
-                            type="submit"
-                            class="logout-button"
-                        >
+                        <button type="submit" class="logout-button">
                             Update Classroom
                         </button>
 
@@ -383,7 +333,6 @@
 
             </section>
 
-
             <!-- FOOTER -->
             <footer class="dashboard-footer">
                 Smart Campus Management System © 2026
@@ -393,11 +342,13 @@
 
     </div>
 
-
     <!-- JAVASCRIPT FILES -->
     <script src="js/config.js"></script>
     <script src="js/app.js"></script>
     <script src="js/classrooms.js"></script>
+
+    <!-- COMMON SIDEBAR SCRIPT -->
+    <script src="js/sidebar.js"></script>
 
 </body>
 </html>

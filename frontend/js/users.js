@@ -43,8 +43,9 @@ if (
     window.location.href = "dashboard.html";
 }
 
+
 // Campus Admin cannot create another Campus Admin.
-if (loggedInUser.role === "campus_admin") {
+if (loggedInUser.role === "campus_admin" && roleSelect) {
     const campusAdminOption = roleSelect.querySelector(
         'option[value="campus_admin"]'
     );
@@ -71,92 +72,105 @@ function getUserHeaders() {
 // SHOW / HIDE DEPARTMENT FIELD
 // ==========================================
 
-roleSelect.addEventListener("change", function () {
+if (roleSelect) {
+    roleSelect.addEventListener("change", function () {
 
-    const selectedRole = roleSelect.value;
+        const selectedRole = roleSelect.value;
 
-    if (selectedRole === "hod") {
-        departmentField.style.display = "block";
-        departmentId.required = true;
-    } else {
-        departmentField.style.display = "block";
-        departmentId.required = false;
-    }
+        if (selectedRole === "hod") {
+            departmentField.style.display = "block";
+            departmentId.required = true;
+        } else {
+            departmentField.style.display = "none";
+            departmentId.required = false;
+            departmentId.value = "";
+        }
 
-});
+    });
+}
 
 
 // ==========================================
 // CREATE USER ACCOUNT
 // ==========================================
 
-userForm.addEventListener("submit", async function (event) {
+if (userForm) {
+    userForm.addEventListener("submit", async function (event) {
 
-    event.preventDefault();
+        event.preventDefault();
 
-    message.textContent = "Creating account...";
+        message.textContent = "Creating account...";
+        message.style.color = "black";
 
-    const selectedRole = roleSelect.value;
+        const selectedRole = roleSelect.value;
 
-    const userData = {
-        name: document.getElementById("name").value.trim(),
-        email: document.getElementById("email").value.trim(),
-        password: document.getElementById("password").value,
-        role: selectedRole,
-        employee_id: document.getElementById("employeeId").value.trim(),
-        designation: document.getElementById("designation").value.trim(),
-        shift: document.getElementById("shift").value.trim()
-    };
+        const userData = {
+            name: document.getElementById("name").value.trim(),
+            email: document.getElementById("email").value.trim(),
+            password: document.getElementById("password").value,
+            role: selectedRole,
+            employee_id: document.getElementById("employeeId").value.trim(),
+            designation: document.getElementById("designation").value.trim(),
+            shift: document.getElementById("shift").value.trim()
+        };
 
-    const enteredDepartment = departmentId.value.trim();
+        const enteredDepartment = departmentId.value.trim();
 
-    if (enteredDepartment) {
-        userData.department_id = Number(enteredDepartment);
-    }
-
-    if (selectedRole === "hod" && !enteredDepartment) {
-        message.textContent = "HOD must have a department.";
-        return;
-    }
-
-    try {
-
-        const response = await fetch(
-            `${API_BASE_URL}/users/`,
-            {
-                method: "POST",
-                headers: getUserHeaders(),
-                body: JSON.stringify(userData)
-            }
-        );
-
-        const result = await response.json();
-
-        if (!response.ok) {
-            throw new Error(
-                result.error || result.message || "Unable to create account."
-            );
+        if (enteredDepartment) {
+            userData.department_id = Number(enteredDepartment);
         }
 
-        message.textContent =
-            result.message || "Account created successfully!";
+        if (selectedRole === "hod" && !enteredDepartment) {
+            message.textContent = "HOD must have a department.";
+            message.style.color = "red";
+            return;
+        }
 
-        message.style.color = "green";
+        try {
 
-        userForm.reset();
+            const response = await fetch(
+                `${API_BASE_URL}/users/`,
+                {
+                    method: "POST",
+                    headers: getUserHeaders(),
+                    body: JSON.stringify(userData)
+                }
+            );
 
-        departmentId.required = false;
+            const result = await response.json();
 
-        await loadUsers();
+            if (!response.ok) {
+                throw new Error(
+                    result.error ||
+                    result.message ||
+                    "Unable to create account."
+                );
+            }
 
-    } catch (error) {
+            message.textContent =
+                result.message || "Account created successfully!";
 
-        message.textContent = error.message;
-        message.style.color = "red";
+            message.style.color = "green";
 
-    }
+            userForm.reset();
 
-});
+            departmentId.required = false;
+
+            if (departmentField) {
+                departmentField.style.display = "none";
+            }
+
+            await loadUsers();
+
+        } catch (error) {
+
+            message.textContent = error.message;
+            message.style.color = "red";
+
+        }
+
+    });
+}
 
 
 // ==========================================
@@ -181,7 +195,9 @@ async function loadUsers() {
 
         if (!response.ok) {
             throw new Error(
-                result.error || result.message || "Unable to load users."
+                result.error ||
+                result.message ||
+                "Unable to load users."
             );
         }
 
@@ -201,7 +217,91 @@ async function loadUsers() {
 
 
 // ==========================================
-// DISPLAY USERS
+// CHECK WHETHER CURRENT ADMIN CAN DELETE
+// ==========================================
+
+function canDeleteUser(user) {
+
+    // Nobody can delete their own account.
+    if (Number(user.id) === Number(loggedInUser.id)) {
+        return false;
+    }
+
+    // Super Admin cannot delete another Super Admin.
+    if (user.role === "super_admin") {
+        return false;
+    }
+
+    // Campus Admin cannot delete Super Admin or Campus Admin.
+    if (
+        loggedInUser.role === "campus_admin" &&
+        user.role === "campus_admin"
+    ) {
+        return false;
+    }
+
+    return true;
+}
+
+
+// ==========================================
+// DELETE USER ACCOUNT
+// ==========================================
+
+async function deleteUser(userId, userName) {
+
+    const confirmation = confirm(
+        `Are you sure you want to delete ${userName}?\n\n` +
+        "This action cannot be undone."
+    );
+
+    if (!confirmation) {
+        return;
+    }
+
+    message.textContent = `Deleting ${userName}...`;
+    message.style.color = "black";
+
+    try {
+
+        const response = await fetch(
+            `${API_BASE_URL}/users/${userId}`,
+            {
+                method: "DELETE",
+                headers: getUserHeaders()
+            }
+        );
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(
+                result.error ||
+                result.message ||
+                "Unable to delete user."
+            );
+        }
+
+        message.textContent =
+            result.message || "User deleted successfully.";
+
+        message.style.color = "green";
+
+        // Refresh the table after successful deletion.
+        await loadUsers();
+
+    } catch (error) {
+
+        message.textContent = error.message;
+        message.style.color = "red";
+
+    }
+
+}
+
+
+// ==========================================
+// DISPLAY EXISTING USERS
 // ==========================================
 
 function displayUsers(users) {
@@ -214,10 +314,13 @@ function displayUsers(users) {
     }
 
     const table = document.createElement("table");
+
     table.border = "1";
     table.cellPadding = "10";
     table.style.borderCollapse = "collapse";
     table.style.width = "100%";
+
+    // TABLE HEADER
 
     const header = document.createElement("tr");
 
@@ -227,7 +330,8 @@ function displayUsers(users) {
         "Email",
         "Role",
         "Department",
-        "Status"
+        "Status",
+        "Action"
     ].forEach(function (heading) {
 
         const th = document.createElement("th");
@@ -237,6 +341,9 @@ function displayUsers(users) {
     });
 
     table.appendChild(header);
+
+
+    // TABLE BODY
 
     users.forEach(function (user) {
 
@@ -259,6 +366,39 @@ function displayUsers(users) {
 
         });
 
+
+        // ACTION COLUMN
+
+        const actionCell = document.createElement("td");
+
+        if (canDeleteUser(user)) {
+
+            const deleteButton = document.createElement("button");
+
+            deleteButton.textContent = "Delete";
+            deleteButton.type = "button";
+
+            deleteButton.style.backgroundColor = "#dc3545";
+            deleteButton.style.color = "white";
+            deleteButton.style.border = "none";
+            deleteButton.style.padding = "7px 12px";
+            deleteButton.style.borderRadius = "5px";
+            deleteButton.style.cursor = "pointer";
+
+            deleteButton.addEventListener("click", function () {
+                deleteUser(user.id, user.name);
+            });
+
+            actionCell.appendChild(deleteButton);
+
+        } else {
+
+            actionCell.textContent = "Not allowed";
+            
+        }
+
+        row.appendChild(actionCell);
+
         table.appendChild(row);
 
     });
@@ -272,18 +412,23 @@ function displayUsers(users) {
 // LOAD USERS BUTTON
 // ==========================================
 
-document.getElementById("loadUsersButton")
-    .addEventListener("click", loadUsers);
+const loadUsersButton = document.getElementById("loadUsersButton");
+
+if (loadUsersButton) {
+    loadUsersButton.addEventListener("click", loadUsers);
+}
 
 
 // ==========================================
 // INITIAL LOAD
 // ==========================================
 
-if (userToken &&
-    (loggedInUser.role === "super_admin" ||
-     loggedInUser.role === "campus_admin")) {
-
+if (
+    userToken &&
+    (
+        loggedInUser.role === "super_admin" ||
+        loggedInUser.role === "campus_admin"
+    )
+) {
     loadUsers();
-
 }

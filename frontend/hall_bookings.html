@@ -172,89 +172,110 @@
 
 <body>
 
-<div class="dashboard-container">
+<div class="dashboard-layout">
 
     <!-- SIDEBAR -->
-        <aside class="sidebar">
+    <aside class="sidebar">
 
-    <div class="sidebar-brand">
-        <h2>CollegeHub</h2>
-    </div>
+        <div class="sidebar-brand">
+            <h2>CollegeHub</h2>
+        </div>
 
-    <p class="nav-heading">MAIN MENU</p>
+        <p class="nav-heading">MAIN MENU</p>
 
-    <nav class="sidebar-nav">
+        <nav class="sidebar-nav">
 
-        <a href="users.html" class="nav-link"
-   data-roles="super_admin,campus_admin">
-    ♙ User Management
-</a>
+            <a href="users.html" class="nav-link"
+               data-roles="super_admin,campus_admin">
+                ♙ User Management
+            </a>
 
-        <a href="dashboard.html" class="nav-link"
-           data-roles="super_admin,campus_admin,hod,staff,student,security,maintenance,event_coordinator">
-            ▦ Dashboard
-        </a>
+            <a href="dashboard.html" class="nav-link"
+               data-roles="super_admin,campus_admin,hod,staff,student,security,maintenance,event_coordinator">
+                ▦ Dashboard
+            </a>
 
-        <a href="classrooms.html" class="nav-link"
-           data-roles="super_admin,campus_admin,hod,staff,student">
-            ▣ Classrooms
-        </a>
+            <a href="classrooms.html" class="nav-link"
+               data-roles="super_admin,campus_admin,hod,staff,student">
+                ▣ Classrooms
+            </a>
 
-        <a href="latecomers.html" class="nav-link"
-           data-roles="super_admin,campus_admin,hod,staff">
-            ◷ Latecomers
-        </a>
+            <a href="latecomers.html" class="nav-link"
+               data-roles="super_admin,campus_admin,hod,staff">
+                ◷ Latecomers
+            </a>
 
+            <a href="gate_passes.html" class="nav-link"
+               data-roles="super_admin,campus_admin,hod,staff,student,security">
+                ↗ Gate Pass
+            </a>
 
-        <a href="gate_passes.html" class="nav-link"
-           data-roles="super_admin,campus_admin,hod,staff,student,security">
-            ↗ Gate Pass
-        </a>
+            <a href="events.html" class="nav-link"
+               data-roles="super_admin,campus_admin,hod,staff,student,event_coordinator">
+                ✦ College Events
+            </a>
 
-        <a href="events.html" class="nav-link"
-           data-roles="super_admin,campus_admin,hod,staff,student,event_coordinator">
-            ✦ College Events
-        </a>
+            <a href="hall_bookings.html" class="nav-link active"
+               data-roles="super_admin,campus_admin,hod,staff,event_coordinator">
+                ▤ Hall Booking
+            </a>
 
-        <a href="hall_bookings.html" class="nav-link active"
-           data-roles="super_admin,campus_admin,hod,staff,event_coordinator">
-            ▤ Hall Booking
-        </a>
+            <a href="complaints.html" class="nav-link"
+               data-roles="super_admin,campus_admin,hod,staff,student,maintenance">
+                ☏ Complaints
+            </a>
 
-        <a href="complaints.html" class="nav-link"
-           data-roles="super_admin,campus_admin,hod,staff,student,maintenance">
-            ☏ Complaints
-        </a>
+            <a href="chatbot.html" class="nav-link"
+               data-roles="super_admin,campus_admin,hod,staff,student,security,maintenance,event_coordinator">
+                ✧ AI Assistant
+            </a>
 
-        <a href="chatbot.html" class="nav-link"
-           data-roles="super_admin,campus_admin,hod,staff,student,security,maintenance,event_coordinator">
-            ✧ AI Assistant
-        </a>
+            <!--
+            <a href="notifications.html" class="nav-link"
+               data-roles="super_admin,campus_admin,hod,staff,student,security,maintenance,event_coordinator">
+                ♢ Notifications
+            </a>
+            -->
 
-        <!-- <a href="notifications.html" class="nav-link"
-           data-roles="super_admin,campus_admin,hod,staff,student,security,maintenance,event_coordinator">
-            ♢ Notifications
-        </a> -->
+        </nav>
 
-    </nav>
+        <div class="sidebar-bottom">
+            <button id="logoutButton" class="logout-button">
+                ↪ Logout
+            </button>
+        </div>
 
-    <div class="sidebar-bottom">
-        <button id="logoutButton" class="logout-button">
-            ↪ Logout
-        </button>
-    </div>
+    </aside>
 
-</aside>
+    <!-- MOBILE SIDEBAR OVERLAY -->
+    <div id="sidebarOverlay" class="sidebar-overlay"></div>
+
     <!-- MAIN CONTENT -->
-    <main class="main-content">
+    <main class="dashboard-main">
 
-        <header class="topbar">
-            <h1>Hall Booking Management</h1>
+        <header class="topbar dashboard-header">
+
+            <div class="dashboard-heading-group">
+
+                <button
+                    type="button"
+                    id="sidebarToggle"
+                    class="sidebar-toggle"
+                    aria-label="Toggle sidebar"
+                    aria-expanded="true"
+                    title="Toggle sidebar">
+                    ☰
+                </button>
+
+                <h1>Hall Booking Management</h1>
+
+            </div>
 
             <div>
                 <span id="userName">User</span>
                 <span id="userRole"></span>
             </div>
+
         </header>
 
         <div class="booking-container">
@@ -262,12 +283,12 @@
             <!-- STATISTICS -->
             <section class="booking-stats">
 
-                <div class="booking-stat" >
+                <div class="booking-stat">
                     <h3>Total Bookings</h3>
                     <p id="totalBookings">0</p>
                 </div>
 
-                <div class="booking-stat" >
+                <div class="booking-stat">
                     <h3>Pending Bookings</h3>
                     <p id="pendingBookings">0</p>
                 </div>
@@ -281,7 +302,7 @@
 
             <!-- ADD BOOKING FORM -->
             <section class="booking-form" id="bookingFormSection"
-            data-roles="super_admin,campus_admin,hod,staff">
+                     data-roles="super_admin,campus_admin,hod,staff">
 
                 <h2>Request a Hall Booking</h2>
 
@@ -346,6 +367,7 @@
                     </div>
 
                     <div class="booking-actions">
+
                         <button type="button" id="checkAvailabilityBtn">
                             Check Availability
                         </button>
@@ -353,6 +375,7 @@
                         <button type="submit">
                             Submit Booking
                         </button>
+
                     </div>
 
                     <div id="availabilityMessage"></div>
@@ -417,6 +440,7 @@
 <script src="js/config.js"></script>
 <script src="js/app.js"></script>
 <script src="js/hall_bookings.js"></script>
+<script src="js/sidebar.js"></script>
 
 </body>
 </html>

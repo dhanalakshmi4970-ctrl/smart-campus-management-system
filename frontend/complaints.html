@@ -242,89 +242,108 @@
 
 <body>
 
-    <div class="dashboard-container">
+    <div class="dashboard-layout">
 
         <!-- SIDEBAR -->
-       <aside class="sidebar">
+        <aside class="sidebar">
 
-    <div class="sidebar-brand">
-        <h2>CollegeHub</h2>
-    </div>
+            <div class="sidebar-brand">
+                <h2>CollegeHub</h2>
+            </div>
 
-    <p class="nav-heading">MAIN MENU</p>
+            <p class="nav-heading">MAIN MENU</p>
 
-    <nav class="sidebar-nav">
+            <nav class="sidebar-nav">
 
-        <a href="users.html" class="nav-link"
-   data-roles="super_admin,campus_admin">
-    ♙ User Management
-</a>
+                <a href="users.html" class="nav-link"
+                   data-roles="super_admin,campus_admin">
+                    ♙ User Management
+                </a>
 
-        <a href="dashboard.html" class="nav-link"
-           data-roles="super_admin,campus_admin,hod,staff,student,security,maintenance,event_coordinator">
-            ▦ Dashboard
-        </a>
+                <a href="dashboard.html" class="nav-link"
+                   data-roles="super_admin,campus_admin,hod,staff,student,security,maintenance,event_coordinator">
+                    ▦ Dashboard
+                </a>
 
-        <a href="classrooms.html" class="nav-link"
-           data-roles="super_admin,campus_admin,hod,staff,student">
-            ▣ Classrooms
-        </a>
+                <a href="classrooms.html" class="nav-link"
+                   data-roles="super_admin,campus_admin,hod,staff,student">
+                    ▣ Classrooms
+                </a>
 
-        <a href="latecomers.html" class="nav-link"
-           data-roles="super_admin,campus_admin,hod,staff">
-            ◷ Latecomers
-        </a>
+                <a href="latecomers.html" class="nav-link"
+                   data-roles="super_admin,campus_admin,hod,staff">
+                    ◷ Latecomers
+                </a>
 
-        <a href="gate_passes.html" class="nav-link"
-           data-roles="super_admin,campus_admin,hod,staff,student,security">
-            ↗ Gate Pass
-        </a>
+                <a href="gate_passes.html" class="nav-link"
+                   data-roles="super_admin,campus_admin,hod,staff,student,security">
+                    ↗ Gate Pass
+                </a>
 
-        <a href="events.html" class="nav-link"
-           data-roles="super_admin,campus_admin,hod,staff,student,event_coordinator">
-            ✦ College Events
-        </a>
+                <a href="events.html" class="nav-link"
+                   data-roles="super_admin,campus_admin,hod,staff,student,event_coordinator">
+                    ✦ College Events
+                </a>
 
-        <a href="hall_bookings.html" class="nav-link"
-           data-roles="super_admin,campus_admin,hod,staff,event_coordinator">
-            ▤ Hall Booking
-        </a>
+                <a href="hall_bookings.html" class="nav-link"
+                   data-roles="super_admin,campus_admin,hod,staff,event_coordinator">
+                    ▤ Hall Booking
+                </a>
 
-        <a href="complaints.html" class="nav-link active"
-           data-roles="super_admin,campus_admin,hod,staff,student,maintenance">
-            ☏ Complaints
-        </a>
+                <a href="complaints.html" class="nav-link active"
+                   data-roles="super_admin,campus_admin,hod,staff,student,maintenance">
+                    ☏ Complaints
+                </a>
 
-        <a href="chatbot.html" class="nav-link"
-           data-roles="super_admin,campus_admin,hod,staff,student,security,maintenance,event_coordinator">
-            ✧ AI Assistant
-        </a>
+                <a href="chatbot.html" class="nav-link"
+                   data-roles="super_admin,campus_admin,hod,staff,student,security,maintenance,event_coordinator">
+                    ✧ AI Assistant
+                </a>
 
-        <!-- <a href="notifications.html" class="nav-link"
-           data-roles="super_admin,campus_admin,hod,staff,student,security,maintenance,event_coordinator">
-            ♢ Notifications
-        </a> -->
+            </nav>
 
-    </nav>
+            <div class="sidebar-bottom">
+                <button id="logoutButton" class="logout-button">
+                    ↪ Logout
+                </button>
+            </div>
 
-    <div class="sidebar-bottom">
-        <button id="logoutButton" class="logout-button">
-            ↪ Logout
-        </button>
-    </div>
+        </aside>
 
-</aside>
+        <!-- MOBILE SIDEBAR OVERLAY -->
+        <div id="sidebarOverlay" class="sidebar-overlay"></div>
 
-        <main class="main-content">
+        <!-- MAIN CONTENT -->
+        <main class="dashboard-main">
+
+            <!-- PAGE HEADER -->
+            <header class="dashboard-header">
+
+                <div class="dashboard-heading-group">
+
+                    <button
+                        type="button"
+                        id="sidebarToggle"
+                        class="sidebar-toggle"
+                        aria-label="Toggle sidebar"
+                        aria-expanded="true"
+                        title="Toggle sidebar">
+                        ☰
+                    </button>
+
+                    <div>
+                        <h2>Complaint Management</h2>
+                        <p>Submit, track and manage campus complaints.</p>
+                    </div>
+
+                </div>
+
+            </header>
 
             <div class="complaints-container">
 
-                <div class="page-heading">
-                    <h1>Complaint Management</h1>
-                    <p>Submit, track and manage campus complaints.</p>
-                </div>
-
                 <section class="complaint-stats">
+
                     <div class="stat-card">
                         <h3>Total Complaints</h3>
                         <p id="totalComplaints">0</p>
@@ -344,16 +363,19 @@
                         <h3>Resolved</h3>
                         <p id="resolvedComplaints">0</p>
                     </div>
+
                 </section>
 
                 <!-- Student Complaint Form -->
                 <section id="complaintFormSection" class="content-card hidden">
+
                     <h2>Submit a Complaint</h2>
 
                     <form id="complaintForm" class="complaint-form">
 
                         <div class="form-group">
                             <label for="complaintTitle">Complaint Title</label>
+
                             <input
                                 type="text"
                                 id="complaintTitle"
@@ -365,6 +387,7 @@
 
                         <div class="form-group">
                             <label for="complaintDescription">Description</label>
+
                             <textarea
                                 id="complaintDescription"
                                 placeholder="Explain your complaint clearly"
@@ -379,6 +402,7 @@
                     </form>
 
                     <div id="formMessage" class="message"></div>
+
                 </section>
 
                 <!-- Complaint List -->
@@ -425,9 +449,11 @@
 
     </div>
 
+    <!-- JAVASCRIPT FILES -->
     <script src="js/config.js"></script>
     <script src="js/app.js"></script>
     <script src="js/complaints.js"></script>
+    <script src="js/sidebar.js"></script>
 
 </body>
 </html>

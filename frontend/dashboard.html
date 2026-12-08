@@ -11,15 +11,12 @@
     <link rel="stylesheet" href="css/style.css">
 
     <style>
-        /* =====================================
-           PROFILE WINDOW
-        ===================================== */
+        /* PROFILE WINDOW */
 
         .profile-area {
             display: flex;
             align-items: center;
             gap: 10px;
-            cursor: pointer;
         }
 
         .profile-button {
@@ -93,6 +90,7 @@
             display: flex;
             flex-direction: column;
             gap: 6px;
+            margin-bottom: 12px;
         }
 
         .profile-form-group input {
@@ -138,14 +136,17 @@
             color: #222;
         }
 
-        #profileMessage {
+        #changePasswordButton {
+            background: #059669;
+            color: white;
+        }
+
+        #profileMessage,
+        #passwordMessage {
             margin-top: 12px;
         }
 
-
-        /* =====================================
-           NOTIFICATION POPUP
-        ===================================== */
+        /* NOTIFICATION POPUP */
 
         .notification-wrapper {
             position: relative;
@@ -186,23 +187,21 @@
             font-weight: bold;
         }
 
-        
-.notification-popup {
-    display: none;
-    position: absolute;
-    top: 55px;
-    right: 0;
-    width: 360px;
-    max-width: calc(100vw - 30px);
-    background: #1e293b;
-    border: 1px solid #334155;
-    border-radius: 12px;
-    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
-    z-index: 5000;
-    overflow: hidden;
-    color: #f8fafc;
-}
-
+        .notification-popup {
+            display: none;
+            position: absolute;
+            top: 55px;
+            right: 0;
+            width: 360px;
+            max-width: calc(100vw - 30px);
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+            z-index: 5000;
+            overflow: hidden;
+            color: #f8fafc;
+        }
 
         .notification-popup.show {
             display: block;
@@ -213,7 +212,7 @@
             align-items: center;
             justify-content: space-between;
             padding: 16px;
-            border-bottom: 1px solid #eeeeee;
+            border-bottom: 1px solid #334155;
         }
 
         .notification-popup-header h3 {
@@ -222,12 +221,13 @@
         }
 
         .notification-popup-header button {
-    border: none;
-    background: transparent;
-    color: #f8fafc;
-    cursor: pointer;
-    font-size: 19px;
-}
+            border: none;
+            background: transparent;
+            color: #f8fafc;
+            cursor: pointer;
+            font-size: 19px;
+        }
+
         .notification-popup-list {
             max-height: 350px;
             overflow-y: auto;
@@ -235,11 +235,11 @@
 
         .notification-item {
             padding: 14px 16px;
-            border-bottom: 1px solid #eeeeee;
+            border-bottom: 1px solid #334155;
         }
 
         .notification-item.unread {
-            background: #f2f6ff;
+            background: #334155;
         }
 
         .notification-item h4 {
@@ -251,12 +251,12 @@
             margin: 0 0 7px;
             font-size: 13px;
             line-height: 1.5;
-            color: #555;
+            color: #cbd5e1;
             overflow-wrap: anywhere;
         }
 
         .notification-item small {
-            color: #888;
+            color: #94a3b8;
             font-size: 11px;
         }
 
@@ -265,7 +265,7 @@
             margin-top: 8px;
             border: none;
             background: transparent;
-            color: #315efb;
+            color: #6ee7b7;
             cursor: pointer;
             font-size: 12px;
             padding: 0;
@@ -277,20 +277,48 @@
             padding: 25px 15px;
             text-align: center;
             font-size: 13px;
-            color: #777;
+            color: #cbd5e1;
         }
 
         .notification-popup-footer {
             padding: 12px 16px;
             text-align: center;
-            border-top: 1px solid #eeeeee;
+            border-top: 1px solid #334155;
         }
 
         .notification-popup-footer a {
-            color: #315efb;
+            color: #6ee7b7;
             text-decoration: none;
             font-size: 13px;
             font-weight: 600;
+        }
+
+        /* HAMBURGER BUTTON */
+
+        .dashboard-heading-group {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .sidebar-toggle {
+            width: 44px;
+            height: 44px;
+            flex-shrink: 0;
+            background: #1e293b;
+            color: #f8fafc;
+            border: 1px solid #334155;
+            border-radius: 9px;
+            font-size: 25px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .sidebar-toggle:hover {
+            background: #064e3b;
+            color: #6ee7b7;
         }
 
         @media (max-width: 600px) {
@@ -302,20 +330,24 @@
             .notification-popup {
                 right: -55px;
             }
+
+            .dashboard-heading-group {
+                gap: 10px;
+            }
+
+            .dashboard-header h1 {
+                font-size: 22px;
+            }
         }
     </style>
 
 </head>
 
-
 <body class="dashboard-body">
 
 <div class="dashboard-layout">
 
-
-    <!-- =====================================
-         SIDEBAR
-    ====================================== -->
+    <!-- SIDEBAR -->
 
     <aside class="sidebar">
 
@@ -327,10 +359,11 @@
 
         <nav class="sidebar-nav">
 
-            <a href="users.html" class="nav-link"
-   data-roles="super_admin,campus_admin">
-    ♙ User Management
-</a>
+            <a href="users.html"
+               class="nav-link"
+               data-roles="super_admin,campus_admin">
+                ♙ User Management
+            </a>
 
             <a href="dashboard.html"
                class="nav-link active"
@@ -356,12 +389,11 @@
                 ↗ Gate Pass
             </a>
 
-
             <a href="events.html"
                class="nav-link"
                data-roles="super_admin,campus_admin,hod,staff,student,event_coordinator">
                 ✦ College Events
-        </a>
+            </a>
 
             <a href="hall_bookings.html"
                class="nav-link"
@@ -381,12 +413,6 @@
                 ✧ AI Assistant
             </a>
 
-            <!-- <a href="notifications.html"
-               class="nav-link"
-               data-roles="super_admin,campus_admin,hod,staff,student,security,maintenance,event_coordinator">
-                ♢ Notifications
-            </a> -->
-
         </nav>
 
         <div class="sidebar-bottom">
@@ -399,29 +425,40 @@
 
     </aside>
 
+    <!-- MOBILE SIDEBAR OVERLAY -->
+
+    <div id="sidebarOverlay" class="sidebar-overlay"></div>
 
 
-    <!-- =====================================
-         MAIN CONTENT
-    ====================================== -->
+    <!-- MAIN CONTENT -->
 
     <main class="dashboard-main">
-
 
         <!-- HEADER -->
 
         <header class="dashboard-header">
 
-            <div>
-                <h1>Overview</h1>
-                <p>Welcome to your Smart Campus Management System.</p>
-            </div>
+            <div class="dashboard-heading-group">
 
+                <button type="button"
+                        id="sidebarToggle"
+                        class="sidebar-toggle"
+                        aria-label="Toggle sidebar"
+                        aria-expanded="true"
+                        title="Toggle sidebar">
+                    ☰
+                </button>
+
+                <div>
+                    <h1>Overview</h1>
+                    <p>Welcome to your Smart Campus Management System.</p>
+                </div>
+
+            </div>
 
             <div class="header-actions">
 
-
-                <!-- NOTIFICATION BELL AND POPUP -->
+                <!-- NOTIFICATIONS -->
 
                 <div class="notification-wrapper">
 
@@ -441,7 +478,6 @@
 
                     </button>
 
-
                     <div class="notification-popup"
                          id="notificationPopup">
 
@@ -457,7 +493,6 @@
 
                         </div>
 
-
                         <div class="notification-popup-list"
                              id="dashboardNotificationList">
 
@@ -466,7 +501,6 @@
                             </div>
 
                         </div>
-
 
                         <div class="notification-popup-footer">
 
@@ -479,8 +513,6 @@
                     </div>
 
                 </div>
-
-
 
                 <!-- USER PROFILE -->
 
@@ -509,7 +541,6 @@
         </header>
 
 
-
         <!-- WELCOME BANNER -->
 
         <section class="welcome-banner">
@@ -535,16 +566,7 @@
         </section>
 
 
-
-        <!-- =====================================
-             STUDENT ACADEMIC PROFILE SECTION REMOVED
-             Academic information remains inside
-             the My Profile popup.
-        ====================================== -->
-
-
-
-        <!-- CAMPUS OVERVIEW - ADMIN ONLY -->
+        <!-- CAMPUS OVERVIEW -->
 
         <section class="dashboard-section"
                  id="campusOverviewSection"
@@ -559,7 +581,6 @@
                 </span>
 
             </div>
-
 
             <div class="stats-grid">
 
@@ -616,10 +637,7 @@
         </section>
 
 
-
-        <!-- =====================================
-             MODULES
-        ====================================== -->
+        <!-- MODULES -->
 
         <section class="dashboard-section">
 
@@ -631,16 +649,13 @@
 
             </div>
 
-
             <div class="modules-grid">
-
 
                 <a href="classrooms.html"
                    class="module-card"
                    data-roles="super_admin,campus_admin,hod,staff,student">
 
                     <div class="module-icon">▣</div>
-
                     <h3>Classrooms</h3>
 
                     <p>
@@ -651,14 +666,11 @@
 
                 </a>
 
-
-
                 <a href="latecomers.html"
                    class="module-card"
                    data-roles="super_admin,campus_admin,hod,staff">
 
                     <div class="module-icon">◷</div>
-
                     <h3>Latecomer Management</h3>
 
                     <p>
@@ -669,14 +681,11 @@
 
                 </a>
 
-
-
                 <a href="hall_bookings.html"
                    class="module-card"
                    data-roles="super_admin,campus_admin,hod,staff,event_coordinator">
 
                     <div class="module-icon">▤</div>
-
                     <h3>Hall Booking</h3>
 
                     <p>
@@ -687,14 +696,11 @@
 
                 </a>
 
-
-
                 <a href="gate_passes.html"
                    class="module-card"
                    data-roles="super_admin,campus_admin,hod,staff,student,security">
 
                     <div class="module-icon">↗</div>
-
                     <h3>Gate Pass</h3>
 
                     <p>
@@ -705,14 +711,11 @@
 
                 </a>
 
-
-
                 <a href="events.html"
                    class="module-card"
                    data-roles="super_admin,campus_admin,hod,staff,student,event_coordinator">
 
                     <div class="module-icon">✦</div>
-
                     <h3>College Events</h3>
 
                     <p>
@@ -723,14 +726,11 @@
 
                 </a>
 
-
-
                 <a href="complaints.html"
                    class="module-card"
                    data-roles="super_admin,campus_admin,hod,staff,student,maintenance">
 
                     <div class="module-icon">☏</div>
-
                     <h3>Complaints</h3>
 
                     <p>
@@ -741,32 +741,11 @@
 
                 </a>
 
-
-
-                <!-- <a href="notifications.html"
-                   class="module-card"
-                   data-roles="super_admin,campus_admin,hod,staff,student,security,maintenance,event_coordinator">
-
-                    <div class="module-icon">♢</div>
-
-                    <h3>Notifications</h3>
-
-                    <p>
-                        View important campus updates and notifications.
-                    </p>
-
-                    <span>Explore →</span>
-
-                </a> -->
-
-
-
                 <a href="chatbot.html"
                    class="module-card"
                    data-roles="super_admin,campus_admin,hod,staff,student,security,maintenance,event_coordinator">
 
                     <div class="module-icon">✧</div>
-
                     <h3>AI Assistant</h3>
 
                     <p>
@@ -777,11 +756,9 @@
 
                 </a>
 
-
             </div>
 
         </section>
-
 
 
         <!-- FOOTER -->
@@ -790,16 +767,12 @@
             Smart Campus Management System © 2026
         </footer>
 
-
     </main>
 
 </div>
 
 
-
-<!-- =====================================
-     MY PROFILE MODAL
-===================================== -->
+<!-- MY PROFILE MODAL -->
 
 <div class="profile-modal"
      id="profileModal"
@@ -812,247 +785,218 @@
         <div class="profile-modal-header">
 
             <div>
-
-                <h2 id="profileModalTitle">
-                    My Profile
-                </h2>
-
-                <p>
-                    View and update your information.
-                </p>
-
+                <h2 id="profileModalTitle">My Profile</h2>
+                <p>View and update your information.</p>
             </div>
-
 
             <button type="button"
                     class="profile-close"
                     id="closeProfileButton"
                     aria-label="Close profile">
-
                 &times;
-
             </button>
 
         </div>
 
 
+        <!-- PROFILE INFORMATION FORM -->
 
         <form id="profileForm">
 
             <div class="profile-form-grid">
 
-
                 <h3 class="profile-section-title">
                     Personal Information
                 </h3>
 
-
                 <div class="profile-form-group">
-
-                    <label for="profileName">
-                        Full Name
-                    </label>
-
+                    <label for="profileName">Full Name</label>
                     <input type="text"
                            id="profileName"
                            name="name"
                            required>
-
                 </div>
 
-
                 <div class="profile-form-group">
-
-                    <label for="profileEmail">
-                        Email Address
-                    </label>
-
+                    <label for="profileEmail">Email Address</label>
                     <input type="email"
                            id="profileEmail"
                            name="email"
                            required>
-
                 </div>
-
 
 
                 <h3 class="profile-section-title">
                     Academic Information
                 </h3>
 
-
                 <div class="profile-form-group">
-
-                    <label for="profileStudentId">
-                        Student ID
-                    </label>
-
+                    <label for="profileStudentId">Student ID</label>
                     <input type="text"
                            id="profileStudentId"
                            disabled>
-
                 </div>
 
-
                 <div class="profile-form-group">
-
-                    <label for="profileDepartment">
-                        Department
-                    </label>
-
+                    <label for="profileDepartment">Department</label>
                     <input type="text"
                            id="profileDepartment"
                            disabled>
-
                 </div>
 
-
                 <div class="profile-form-group">
-
-                    <label for="profileSpecialization">
-                        Specialization
-                    </label>
-
+                    <label for="profileSpecialization">Specialization</label>
                     <input type="text"
                            id="profileSpecialization"
                            disabled>
-
                 </div>
 
-
                 <div class="profile-form-group">
-
-                    <label for="profileYear">
-                        Academic Year
-                    </label>
-
+                    <label for="profileYear">Academic Year</label>
                     <input type="text"
                            id="profileYear"
                            disabled>
-
                 </div>
-
 
 
                 <h3 class="profile-section-title">
                     Employment Information
                 </h3>
 
-
                 <div class="profile-form-group">
-
-                    <label for="profileEmployeeId">
-                        Employee ID
-                    </label>
-
+                    <label for="profileEmployeeId">Employee ID</label>
                     <input type="text"
                            id="profileEmployeeId"
                            disabled>
-
                 </div>
 
-
                 <div class="profile-form-group">
-
-                    <label for="profileDesignation">
-                        Designation
-                    </label>
-
+                    <label for="profileDesignation">Designation</label>
                     <input type="text"
                            id="profileDesignation"
                            disabled>
-
                 </div>
 
-
                 <div class="profile-form-group">
-
-                    <label for="profileShift">
-                        Shift
-                    </label>
-
+                    <label for="profileShift">Shift</label>
                     <input type="text"
                            id="profileShift"
                            disabled>
-
                 </div>
-
 
 
                 <h3 class="profile-section-title">
                     Account Information
                 </h3>
 
-
                 <div class="profile-form-group">
-
-                    <label for="profileRole">
-                        Account Role
-                    </label>
-
+                    <label for="profileRole">Account Role</label>
                     <input type="text"
                            id="profileRole"
                            disabled>
-
                 </div>
 
-
                 <div class="profile-form-group">
-
-                    <label for="profileStatus">
-                        Account Status
-                    </label>
-
+                    <label for="profileStatus">Account Status</label>
                     <input type="text"
                            id="profileStatus"
                            disabled>
-
                 </div>
-
 
             </div>
 
-
-
             <div class="profile-actions">
 
-                <button type="submit"
-                        id="saveProfileButton">
+                <button type="submit" id="saveProfileButton">
                     Save Changes
                 </button>
 
-                <button type="button"
-                        id="cancelProfileButton">
+                <button type="button" id="cancelProfileButton">
                     Cancel
                 </button>
 
             </div>
 
-
             <p id="profileMessage"></p>
 
         </form>
+
+
+        <!-- CHANGE PASSWORD FORM -->
+
+        <div class="profile-password-section">
+
+            <h3 class="profile-section-title">
+                Change Password
+            </h3>
+
+            <form id="changePasswordForm">
+
+                <div class="profile-form-group">
+                    <label for="currentPassword">
+                        Current Password
+                    </label>
+
+                    <input type="password"
+                           id="currentPassword"
+                           name="current_password"
+                           autocomplete="current-password"
+                           required>
+                </div>
+
+                <div class="profile-form-group">
+                    <label for="newPassword">
+                        New Password
+                    </label>
+
+                    <input type="password"
+                           id="newPassword"
+                           name="new_password"
+                           minlength="8"
+                           autocomplete="new-password"
+                           required>
+                </div>
+
+                <div class="profile-form-group">
+                    <label for="confirmNewPassword">
+                        Confirm New Password
+                    </label>
+
+                    <input type="password"
+                           id="confirmNewPassword"
+                           name="confirm_password"
+                           minlength="8"
+                           autocomplete="new-password"
+                           required>
+                </div>
+
+                <div class="profile-actions">
+
+                    <button type="submit" id="changePasswordButton">
+                        Update Password
+                    </button>
+
+                </div>
+
+                <p id="passwordMessage"></p>
+
+            </form>
+
+        </div>
 
     </div>
 
 </div>
 
 
-
-<!-- =====================================
-     DASHBOARD JAVASCRIPT
-===================================== -->
+<!-- DASHBOARD JAVASCRIPT -->
 
 <script src="js/config.js"></script>
 <script src="js/app.js"></script>
 <script src="js/profile.js"></script>
 
 
-<!-- =====================================
-     NOTIFICATION POPUP INTERACTION
-     API integration will be connected
-     using your existing notification routes.
-===================================== -->
+<!-- NOTIFICATION POPUP INTERACTION -->
 
 <script>
 
@@ -1117,8 +1061,120 @@ document.addEventListener("DOMContentLoaded", function () {
 
 });
 
-</script>
 
+/* SIDEBAR COLLAPSE AND EXPAND */
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const dashboardLayout =
+        document.querySelector(".dashboard-layout");
+
+    const sidebarToggle =
+        document.getElementById("sidebarToggle");
+
+    const sidebarOverlay =
+        document.getElementById("sidebarOverlay");
+
+    const sidebarLinks =
+        document.querySelectorAll(".sidebar-nav .nav-link");
+
+    if (!dashboardLayout || !sidebarToggle) {
+        return;
+    }
+
+    function isMobile() {
+        return window.innerWidth <= 700;
+    }
+
+    function closeSidebar() {
+
+        dashboardLayout.classList.remove("sidebar-open");
+        dashboardLayout.classList.add("sidebar-collapsed");
+
+        sidebarToggle.setAttribute("aria-expanded", "false");
+    }
+
+    function openSidebar() {
+
+        dashboardLayout.classList.remove("sidebar-collapsed");
+
+        if (isMobile()) {
+            dashboardLayout.classList.add("sidebar-open");
+        }
+
+        sidebarToggle.setAttribute("aria-expanded", "true");
+    }
+
+    sidebarToggle.addEventListener("click", function () {
+
+        if (isMobile()) {
+
+            if (dashboardLayout.classList.contains("sidebar-open")) {
+                closeSidebar();
+            } else {
+                openSidebar();
+            }
+
+        } else {
+
+            dashboardLayout.classList.toggle("sidebar-collapsed");
+
+            const isExpanded =
+                !dashboardLayout.classList.contains("sidebar-collapsed");
+
+            sidebarToggle.setAttribute(
+                "aria-expanded",
+                String(isExpanded)
+            );
+
+        }
+
+    });
+
+    if (sidebarOverlay) {
+        sidebarOverlay.addEventListener("click", closeSidebar);
+    }
+
+    sidebarLinks.forEach(function (link) {
+
+        link.addEventListener("click", function () {
+
+            if (isMobile()) {
+                closeSidebar();
+            }
+
+        });
+
+    });
+
+    // Initial sidebar state
+
+    if (isMobile()) {
+        closeSidebar();
+    } else {
+        openSidebar();
+    }
+
+    // Handle browser resizing
+
+    window.addEventListener("resize", function () {
+
+        if (isMobile()) {
+            closeSidebar();
+        } else {
+
+            dashboardLayout.classList.remove("sidebar-open");
+            dashboardLayout.classList.remove("sidebar-collapsed");
+
+            sidebarToggle.setAttribute("aria-expanded", "true");
+
+        }
+
+    });
+
+});
+
+</script>
 
 </body>
 </html>

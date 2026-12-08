@@ -247,10 +247,6 @@ def update_my_profile():
             "error": "Invalid request data."
         }), 400
 
-    # Only name and email are editable here.
-    # Role, department, student ID, employee ID,
-    # designation and account status cannot be changed.
-
     allowed_fields = {"name", "email"}
 
     if not data:
@@ -335,4 +331,80 @@ def update_my_profile():
     return jsonify({
         "message": "Your profile was updated successfully.",
         "user": user.to_dict()
+    }), 200
+
+
+# ==========================================
+# CHANGE OWN PASSWORD
+# ==========================================
+
+@bp.put("/change-password")
+@jwt_required()
+def change_password():
+
+    user_id = int(get_jwt_identity())
+    user = db.session.get(User, user_id)
+
+    if not user:
+        return jsonify({
+            "error": "User not found."
+        }), 404
+
+    data = request.get_json(silent=True)
+
+    if not isinstance(data, dict):
+        return jsonify({
+            "error": "Invalid request data."
+        }), 400
+
+    current_password = data.get("current_password")
+    new_password = data.get("new_password")
+    confirm_password = data.get("confirm_password")
+
+    if not all(
+        isinstance(value, str) and value
+        for value in (
+            current_password,
+            new_password,
+            confirm_password
+        )
+    ):
+        return jsonify({
+            "error": "All password fields are required."
+        }), 400
+
+    if len(new_password) < 8:
+        return jsonify({
+            "error": "New password must contain at least 8 characters."
+        }), 400
+
+    if new_password != confirm_password:
+        return jsonify({
+            "error": "New password and confirmation do not match."
+        }), 400
+
+    if not user.check_password(current_password):
+        return jsonify({
+            "error": "Your current password is incorrect."
+        }), 401
+
+    if user.check_password(new_password):
+        return jsonify({
+            "error": "Your new password must be different from your current password."
+        }), 400
+
+    user.set_password(new_password)
+
+    try:
+        db.session.commit()
+
+    except Exception:
+        db.session.rollback()
+
+        return jsonify({
+            "error": "Unable to update your password. Please try again."
+        }), 500
+
+    return jsonify({
+        "message": "Your password was changed successfully."
     }), 200

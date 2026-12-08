@@ -288,7 +288,7 @@
 
 <body>
 
-<div class="dashboard-container">
+<div class="dashboard-layout">
 
     <!-- SIDEBAR -->
       <aside class="sidebar">
@@ -361,16 +361,32 @@
 
 </aside>
 
+<!-- MOBILE SIDEBAR OVERLAY -->
+<div id="sidebarOverlay" class="sidebar-overlay"></div>
+
     <!-- MAIN CONTENT -->
-    <main class="main-content">
+    <main class="dashboard-main">
 
         <!-- TOP BAR -->
-        <header class="topbar">
-            <div>
-                <h2>Gate Pass Management</h2>
-                <br>
-                <p>Manage student gate pass requests and campus movement</p>
-            </div>
+        <header class="topbar dashboard-header">
+
+    <div class="dashboard-heading-group">
+
+        <button type="button"
+                id="sidebarToggle"
+                class="sidebar-toggle"
+                aria-label="Toggle sidebar"
+                aria-expanded="true"
+                title="Toggle sidebar">
+            ☰
+        </button>
+
+        <div>
+            <h2>Gate Pass Management</h2>
+            <p>Manage student gate pass requests and campus movement</p>
+        </div>
+
+    </div>
 
             <!-- <div class="user-info">
                 <span id="userName">Loading...</span>
@@ -775,6 +791,6 @@
 <script src="js/config.js"></script>
 <script src="js/app.js"></script>
 <script src="js/gate_passes.js"></script>
-
+<script src="js/sidebar.js"></script>
 </body>
 </html>

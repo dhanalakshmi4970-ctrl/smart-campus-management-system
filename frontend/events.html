@@ -262,93 +262,110 @@
 
 <body>
 
-<div class="dashboard-container">
+<div class="dashboard-layout">
 
     <!-- SIDEBAR -->
-        <aside class="sidebar">
+    <aside class="sidebar">
 
-    <div class="sidebar-brand">
-        <h2>CollegeHub</h2>
-    </div>
+        <div class="sidebar-brand">
+            <h2>CollegeHub</h2>
+        </div>
 
-    <p class="nav-heading">MAIN MENU</p>
+        <p class="nav-heading">MAIN MENU</p>
 
-    <nav class="sidebar-nav">
+        <nav class="sidebar-nav">
 
-        <a href="users.html" class="nav-link"
-   data-roles="super_admin,campus_admin">
-    ♙ User Management
-</a>
+            <a href="users.html" class="nav-link"
+               data-roles="super_admin,campus_admin">
+                ♙ User Management
+            </a>
 
-        <a href="dashboard.html" class="nav-link"
-           data-roles="super_admin,campus_admin,hod,staff,student,security,maintenance,event_coordinator">
-            ▦ Dashboard
-        </a>
+            <a href="dashboard.html" class="nav-link"
+               data-roles="super_admin,campus_admin,hod,staff,student,security,maintenance,event_coordinator">
+                ▦ Dashboard
+            </a>
 
-        <a href="classrooms.html" class="nav-link"
-           data-roles="super_admin,campus_admin,hod,staff,student">
-            ▣ Classrooms
-        </a>
+            <a href="classrooms.html" class="nav-link"
+               data-roles="super_admin,campus_admin,hod,staff,student">
+                ▣ Classrooms
+            </a>
 
-        <a href="latecomers.html" class="nav-link"
-           data-roles="super_admin,campus_admin,hod,staff">
-            ◷ Latecomers
-        </a>
+            <a href="latecomers.html" class="nav-link"
+               data-roles="super_admin,campus_admin,hod,staff">
+                ◷ Latecomers
+            </a>
 
-        <a href="gate_passes.html" class="nav-link"
-           data-roles="super_admin,campus_admin,hod,staff,student,security">
-            ↗ Gate Pass
-        </a>
+            <a href="gate_passes.html" class="nav-link"
+               data-roles="super_admin,campus_admin,hod,staff,student,security">
+                ↗ Gate Pass
+            </a>
 
-        <a href="events.html" class="nav-link active"
-           data-roles="super_admin,campus_admin,hod,staff,student,event_coordinator">
-            ✦ College Events
-        </a>
+            <a href="events.html" class="nav-link active"
+               data-roles="super_admin,campus_admin,hod,staff,student,event_coordinator">
+                ✦ College Events
+            </a>
 
-        <a href="hall_bookings.html" class="nav-link"
-           data-roles="super_admin,campus_admin,hod,staff,event_coordinator">
-            ▤ Hall Booking
-        </a>
+            <a href="hall_bookings.html" class="nav-link"
+               data-roles="super_admin,campus_admin,hod,staff,event_coordinator">
+                ▤ Hall Booking
+            </a>
 
-        <a href="complaints.html" class="nav-link"
-           data-roles="super_admin,campus_admin,hod,staff,student,maintenance">
-            ☏ Complaints
-        </a>
+            <a href="complaints.html" class="nav-link"
+               data-roles="super_admin,campus_admin,hod,staff,student,maintenance">
+                ☏ Complaints
+            </a>
 
-        <a href="chatbot.html" class="nav-link"
-           data-roles="super_admin,campus_admin,hod,staff,student,security,maintenance,event_coordinator">
-            ✧ AI Assistant
-        </a>
+            <a href="chatbot.html" class="nav-link"
+               data-roles="super_admin,campus_admin,hod,staff,student,security,maintenance,event_coordinator">
+                ✧ AI Assistant
+            </a>
 
-        <!-- <a href="notifications.html" class="nav-link"
-           data-roles="super_admin,campus_admin,hod,staff,student,security,maintenance,event_coordinator">
-            ♢ Notifications
-        </a> -->
+            <!--
+            <a href="notifications.html" class="nav-link"
+               data-roles="super_admin,campus_admin,hod,staff,student,security,maintenance,event_coordinator">
+                ♢ Notifications
+            </a>
+            -->
 
-    </nav>
+        </nav>
 
-    <div class="sidebar-bottom">
-        <button id="logoutButton" class="logout-button">
-            ↪ Logout
-        </button>
-    </div>
+        <div class="sidebar-bottom">
+            <button id="logoutButton" class="logout-button">
+                ↪ Logout
+            </button>
+        </div>
 
-</aside>
+    </aside>
+
+    <!-- MOBILE SIDEBAR OVERLAY -->
+    <div id="sidebarOverlay" class="sidebar-overlay"></div>
+
     <!-- MAIN CONTENT -->
-    <main class="main-content">
+    <main class="dashboard-main">
 
-        <!-- <header class="topbar">
-            <div>
-                <h2>Campus Events</h2>
-                <p>Manage and participate in campus events</p>
+        <!-- PAGE HEADER -->
+        <header class="topbar dashboard-header">
+
+            <div class="dashboard-heading-group">
+
+                <button
+                    type="button"
+                    id="sidebarToggle"
+                    class="sidebar-toggle"
+                    aria-label="Toggle sidebar"
+                    aria-expanded="true"
+                    title="Toggle sidebar">
+                    ☰
+                </button>
+
+                <div>
+                    <h2>Campus Events</h2>
+                    <p>Manage and participate in campus events</p>
+                </div>
+
             </div>
 
-            <div class="user-info">
-                <span id="userName">Loading...</span>
-                <span id="userRole"></span>
-                <button id="logoutBtn">Logout</button>
-            </div>
-        </header> -->
+        </header>
 
         <div class="events-container">
 
@@ -356,6 +373,7 @@
 
             <!-- PAGE HEADER -->
             <div class="events-header">
+
                 <div>
                     <h1>Events Management</h1>
                     <br>
@@ -367,31 +385,33 @@
                     class="event-btn event-btn-secondary">
                     Refresh Events
                 </button>
+
             </div>
 
             <!-- STATISTICS -->
-            <section class="event-stats" data-roles="super_admin,campus_admin,hod,staff">
+            <section class="event-stats"
+                     data-roles="super_admin,campus_admin,hod,staff">
 
-                <div class="event-stat-card" 
-                data-roles="super_admin,campus_admin,hod,staff">
+                <div class="event-stat-card"
+                     data-roles="super_admin,campus_admin,hod,staff">
                     <h3>Total Events</h3>
                     <p id="totalEvents">0</p>
                 </div>
 
                 <div class="event-stat-card"
-                data-roles="super_admin,campus_admin,hod,staff">
+                     data-roles="super_admin,campus_admin,hod,staff">
                     <h3>Upcoming Events</h3>
                     <p id="upcomingEvents">0</p>
                 </div>
 
                 <div class="event-stat-card"
-                data-roles="super_admin,campus_admin,hod,staff">
+                     data-roles="super_admin,campus_admin,hod,staff">
                     <h3>Total Registrations</h3>
                     <p id="totalRegistrations">0</p>
                 </div>
 
                 <div class="event-stat-card"
-                data-roles="super_admin,campus_admin,hod,staff">
+                     data-roles="super_admin,campus_admin,hod,staff">
                     <h3>Available Seats</h3>
                     <p id="availableSeats">0</p>
                 </div>
@@ -399,7 +419,8 @@
             </section>
 
             <!-- CREATE / EDIT EVENT -->
-            <section id="eventFormSection" class="event-section event-hidden">
+            <section id="eventFormSection"
+                     class="event-section event-hidden">
 
                 <h2 id="eventFormTitle">Create New Event</h2>
 
@@ -468,6 +489,7 @@
                     </div>
 
                     <div class="event-actions">
+
                         <button
                             type="submit"
                             id="saveEventBtn"
@@ -481,6 +503,7 @@
                             class="event-btn event-btn-secondary">
                             Clear / Cancel
                         </button>
+
                     </div>
 
                 </form>
@@ -523,12 +546,15 @@
             </section>
 
             <!-- MY REGISTRATIONS -->
-            <section id="myRegistrationsSection" class="event-section event-hidden">
+            <section id="myRegistrationsSection"
+                     class="event-section event-hidden">
 
                 <h2>My Event Registrations</h2>
 
                 <div class="event-table-wrapper">
+
                     <table class="event-table">
+
                         <thead>
                             <tr>
                                 <th>Event</th>
@@ -545,17 +571,21 @@
                                 </td>
                             </tr>
                         </tbody>
+
                     </table>
+
                 </div>
 
             </section>
 
             <!-- EVENT REGISTRATIONS FOR STAFF -->
-            <section id="eventRegistrationsSection" class="event-section event-hidden">
+            <section id="eventRegistrationsSection"
+                     class="event-section event-hidden">
 
                 <h2>Event Registrations</h2>
 
                 <div class="event-toolbar">
+
                     <input
                         type="number"
                         id="registrationEventId"
@@ -568,10 +598,13 @@
                         class="event-btn event-btn-primary">
                         View Registrations
                     </button>
+
                 </div>
 
                 <div class="event-table-wrapper">
+
                     <table class="event-table">
+
                         <thead>
                             <tr>
                                 <th>Registration ID</th>
@@ -588,7 +621,9 @@
                                 </td>
                             </tr>
                         </tbody>
+
                     </table>
+
                 </div>
 
             </section>
@@ -599,9 +634,11 @@
 
 </div>
 
+<!-- JAVASCRIPT -->
 <script src="js/config.js"></script>
 <script src="js/app.js"></script>
 <script src="js/events.js"></script>
+<script src="js/sidebar.js"></script>
 
 </body>
 </html>

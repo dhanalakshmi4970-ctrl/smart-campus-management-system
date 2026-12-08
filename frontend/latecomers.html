@@ -24,8 +24,6 @@
             margin-bottom: 25px;
         }
 
-        /* KPI CARDS */
-
         .latecomer-stat-card {
             background: #334155;
             border: 1px solid #475569;
@@ -52,8 +50,6 @@
             font-size: 13px;
         }
 
-        /* COMMON CONTENT CARDS */
-
         .latecomer-card {
             background: #334155;
             border: 1px solid #475569;
@@ -76,8 +72,6 @@
             line-height: 1.6;
             margin-bottom: 22px;
         }
-
-        /* ADD RECORD FORM */
 
         .latecomer-form-grid {
             display: grid;
@@ -144,8 +138,6 @@
             transform: translateY(-2px);
         }
 
-        /* RECORD TABLE */
-
         .latecomer-table-header {
             display: flex;
             justify-content: space-between;
@@ -205,13 +197,9 @@
             color: #475569;
         }
 
-        /* MESSAGE */
-
         #latecomerMessage {
             margin-bottom: 18px;
         }
-
-        /* RESPONSIVE */
 
         @media (max-width: 768px) {
             .latecomer-content {
@@ -249,73 +237,71 @@
         <!-- SIDEBAR -->
         <aside class="sidebar">
 
-    <div class="sidebar-brand">
-        <h2>CollegeHub</h2>
-    </div>
+            <div class="sidebar-brand">
+                <h2>CollegeHub</h2>
+            </div>
 
-    <p class="nav-heading">MAIN MENU</p>
+            <p class="nav-heading">MAIN MENU</p>
 
-    <nav class="sidebar-nav">
+            <nav class="sidebar-nav">
 
-        <a href="users.html" class="nav-link"
-   data-roles="super_admin,campus_admin">
-    ♙ User Management
-</a>
+                <a href="users.html" class="nav-link"
+                   data-roles="super_admin,campus_admin">
+                    ♙ User Management
+                </a>
 
-        <a href="dashboard.html" class="nav-link"
-           data-roles="super_admin,campus_admin,hod,staff,student,security,maintenance,event_coordinator">
-            ▦ Dashboard
-        </a>
+                <a href="dashboard.html" class="nav-link"
+                   data-roles="super_admin,campus_admin,hod,staff,student,security,maintenance,event_coordinator">
+                    ▦ Dashboard
+                </a>
 
-        <a href="classrooms.html" class="nav-link"
-           data-roles="super_admin,campus_admin,hod,staff,student">
-            ▣ Classrooms
-        </a>
+                <a href="classrooms.html" class="nav-link"
+                   data-roles="super_admin,campus_admin,hod,staff,student">
+                    ▣ Classrooms
+                </a>
 
-        <a href="latecomers.html" class="nav-link active"
-           data-roles="super_admin,campus_admin,hod,staff,student">
-            ◷ Latecomers
-        </a>
+                <a href="latecomers.html" class="nav-link active"
+                   data-roles="super_admin,campus_admin,hod,staff,student">
+                    ◷ Latecomers
+                </a>
 
-        <a href="gate_passes.html" class="nav-link"
-           data-roles="super_admin,campus_admin,hod,staff,student,security">
-            ↗ Gate Pass
-        </a>
+                <a href="gate_passes.html" class="nav-link"
+                   data-roles="super_admin,campus_admin,hod,staff,student,security">
+                    ↗ Gate Pass
+                </a>
 
-        <a href="events.html" class="nav-link"
-           data-roles="super_admin,campus_admin,hod,staff,student,event_coordinator">
-            ✦ College Events
-        </a>
+                <a href="events.html" class="nav-link"
+                   data-roles="super_admin,campus_admin,hod,staff,student,event_coordinator">
+                    ✦ College Events
+                </a>
 
-        <a href="hall_bookings.html" class="nav-link"
-           data-roles="super_admin,campus_admin,hod,staff,event_coordinator">
-            ▤ Hall Booking
-        </a>
+                <a href="hall_bookings.html" class="nav-link"
+                   data-roles="super_admin,campus_admin,hod,staff,event_coordinator">
+                    ▤ Hall Booking
+                </a>
 
-        <a href="complaints.html" class="nav-link"
-           data-roles="super_admin,campus_admin,hod,staff,student,maintenance">
-            ☏ Complaints
-        </a>
+                <a href="complaints.html" class="nav-link"
+                   data-roles="super_admin,campus_admin,hod,staff,student,maintenance">
+                    ☏ Complaints
+                </a>
 
-        <a href="chatbot.html" class="nav-link"
-           data-roles="super_admin,campus_admin,hod,staff,student,security,maintenance,event_coordinator">
-            ✧ AI Assistant
-        </a>
+                <a href="chatbot.html" class="nav-link"
+                   data-roles="super_admin,campus_admin,hod,staff,student,security,maintenance,event_coordinator">
+                    ✧ AI Assistant
+                </a>
 
-        <!-- <a href="notifications.html" class="nav-link"
-           data-roles="super_admin,campus_admin,hod,staff,student,security,maintenance,event_coordinator">
-            ♢ Notifications
-        </a> -->
+            </nav>
 
-    </nav>
+            <div class="sidebar-bottom">
+                <button id="logoutButton" class="logout-button">
+                    ↪ Logout
+                </button>
+            </div>
 
-    <div class="sidebar-bottom">
-        <button id="logoutButton" class="logout-button">
-            ↪ Logout
-        </button>
-    </div>
+        </aside>
 
-</aside>
+        <!-- MOBILE SIDEBAR OVERLAY -->
+        <div id="sidebarOverlay" class="sidebar-overlay"></div>
 
         <!-- MAIN CONTENT -->
         <main class="dashboard-main">
@@ -323,9 +309,22 @@
             <!-- HEADER -->
             <header class="dashboard-header">
 
-                <div>
-                    <h1>Latecomer Management</h1>
-                    <p>Monitor and manage student late arrivals.</p>
+                <div class="dashboard-heading-group">
+
+                    <button type="button"
+                            id="sidebarToggle"
+                            class="sidebar-toggle"
+                            aria-label="Toggle sidebar"
+                            aria-expanded="true"
+                            title="Toggle sidebar">
+                        ☰
+                    </button>
+
+                    <div>
+                        <h1>Latecomer Management</h1>
+                        <p>Monitor and manage student late arrivals.</p>
+                    </div>
+
                 </div>
 
                 <div class="profile-area">
@@ -363,23 +362,15 @@
                 <div class="latecomer-stats">
 
                     <div class="latecomer-stat-card">
-
                         <h3>Total Records</h3>
-
                         <h2 id="totalLatecomers">0</h2>
-
                         <p>Recorded late arrivals</p>
-
                     </div>
 
                     <div class="latecomer-stat-card">
-
                         <h3>Today's Latecomers</h3>
-
                         <h2 id="todayLatecomers">0</h2>
-
                         <p>Late arrivals recorded today</p>
-
                     </div>
 
                 </div>
@@ -398,9 +389,7 @@
                         <div class="latecomer-form-grid">
 
                             <div class="latecomer-form-group">
-
                                 <label for="studentId">Student ID</label>
-
                                 <input
                                     type="number"
                                     id="studentId"
@@ -408,37 +397,28 @@
                                     min="1"
                                     required
                                 >
-
                             </div>
 
                             <div class="latecomer-form-group">
-
                                 <label for="latecomerDate">Date</label>
-
                                 <input
                                     type="date"
                                     id="latecomerDate"
                                     required
                                 >
-
                             </div>
 
                             <div class="latecomer-form-group">
-
                                 <label for="arrivalTime">Arrival Time</label>
-
                                 <input
                                     type="time"
                                     id="arrivalTime"
                                     required
                                 >
-
                             </div>
 
                             <div class="latecomer-form-group">
-
                                 <label for="minutesLate">Minutes Late</label>
-
                                 <input
                                     type="number"
                                     id="minutesLate"
@@ -446,19 +426,15 @@
                                     min="0"
                                     required
                                 >
-
                             </div>
 
                             <div class="latecomer-form-group full-width">
-
                                 <label for="latecomerReason">Reason</label>
-
                                 <textarea
                                     id="latecomerReason"
                                     placeholder="Enter reason for late arrival"
                                     rows="3"
                                 ></textarea>
-
                             </div>
 
                         </div>
@@ -514,13 +490,11 @@
                             </thead>
 
                             <tbody id="latecomerTableBody">
-
                                 <tr>
                                     <td colspan="8">
                                         Loading latecomer records...
                                     </td>
                                 </tr>
-
                             </tbody>
 
                         </table>
@@ -544,7 +518,7 @@
     <script src="js/config.js"></script>
     <script src="js/app.js"></script>
     <script src="js/latecomers.js"></script>
+    <script src="js/sidebar.js"></script>
 
 </body>
-
 </html>
